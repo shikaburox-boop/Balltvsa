@@ -1,12 +1,38 @@
 {
-  "updated": "2026-12-21T05:36:08.898Z",
+  "updated": "2026-12-21T07:42:59.994Z",
   "threshold_per_person_thb": 8000,
   "adults": 3,
   "depart": "2027-05-02",
   "return": "2027-05-09",
+  "cached": [],
+  "flex": [],
+  "promo": {
+    "checked_at": "2026-12-21T07:42:59.994Z",
+    "url": "https://www.facebook.com/share/151dMkCKJ7f/",
+    "status": "READABLE",
+    "note": "อ่านข้อความสาธารณะได้",
+    "final_url": "https://www.facebook.com/tidprotiew?rdid=GXx2HQs8Ixm4PTT8&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
+    "text": "ติดโปรเที่ยว\n1 ชั่วโมง, ประมาณ 1 ชั่วโมงที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 12:55 น.\n1 ชั่วโมง\n \n·\nถูกแบบนี้ต้องจอง!\nโปรบินตรงราคาประหยัด\n\n กรุงเทพ - กวางโจว \n\nเริ่มเที่ยวละ 1,997 บาท\n เ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n34\n6\n9\nถูกใจ\nแสดงความคิดเห็น",
+    "links": [],
+    "prices": [
+      "1,997 บาท"
+    ],
+    "last_readable": {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "url": "https://www.facebook.com/share/151dMkCKJ7f/",
+      "status": "READABLE",
+      "note": "อ่านข้อความสาธารณะได้",
+      "final_url": "https://www.facebook.com/tidprotiew?rdid=GXx2HQs8Ixm4PTT8&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
+      "text": "ติดโปรเที่ยว\n1 ชั่วโมง, ประมาณ 1 ชั่วโมงที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 12:55 น.\n1 ชั่วโมง\n \n·\nถูกแบบนี้ต้องจอง!\nโปรบินตรงราคาประหยัด\n\n กรุงเทพ - กวางโจว \n\nเริ่มเที่ยวละ 1,997 บาท\n เ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n34\n6\n9\nถูกใจ\nแสดงความคิดเห็น",
+      "links": [],
+      "prices": [
+        "1,997 บาท"
+      ]
+    }
+  },
   "latest": [
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "google_flights",
       "route": "BKK-NRT",
       "per_person_thb": null,
@@ -15,25 +41,25 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "google_flights",
       "route": "BKK-HND",
-      "per_person_thb": null,
-      "total_thb": null,
-      "status": "BLOCKED",
-      "note": "CAPTCHA/bot block: https://www.google.com/sorry/index?continue=https://www.google.com/sgsync%3Furl%"
+      "per_person_thb": 16455,
+      "total_thb": 49365,
+      "status": "OK",
+      "note": "ราคาที่แสดงเป็นราคารวมผู้ใหญ่ 3 คน รวมภาษี; ค่ากระเป๋าโหลดไม่ยืนยัน (Google ระบุว่าอาจมีเพิ่ม)"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "google_flights",
       "route": "DMK-NRT",
       "per_person_thb": null,
       "total_thb": null,
-      "status": "BLOCKED",
-      "note": "CAPTCHA/bot block: https://www.google.com/sorry/index?continue=https://www.google.com/sgsync%3Furl%"
+      "status": "ERROR",
+      "note": "ยืนยันสกุลเงิน THB ไม่ได้"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "google_flights",
       "route": "DMK-HND",
       "per_person_thb": null,
@@ -42,7 +68,7 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "trip.com",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -51,7 +77,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "skyscanner",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -60,7 +86,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "trip.com",
       "route": "DMK-TYO",
       "per_person_thb": null,
@@ -69,13 +95,76 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T05:36:08.898Z",
+      "checked_at": "2026-12-21T07:42:59.994Z",
       "source": "skyscanner",
       "route": "DMK-TYO",
       "per_person_thb": null,
       "total_thb": null,
       "status": "ERROR",
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "BKK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "round_trip: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "BKK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "one_way_out: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "TYO-BKK",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "one_way_back: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "DMK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "round_trip: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "DMK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "one_way_out: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_cache",
+      "route": "TYO-DMK",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "one_way_back: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
+    },
+    {
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "travelpayouts_flex",
+      "route": "JP",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "ค้นทุกเดือนไม่สำเร็จ: Cannot convert argument to a ByteString because the character at index 0 has a value of 3604 which is greater than 255."
     }
   ],
   "history": [
@@ -99,189 +188,13 @@
       "route": "DMK-HND",
       "per_person_thb": 26790,
       "total_thb": 80370
-    }
-  ],
-  "flex": [
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 10259,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-07-01",
-      "return": "2027-07-04",
-      "days": 4,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "Trip.com"
     },
     {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 10672,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "DMK-OKA",
-      "depart": "2027-07-01",
-      "return": "2027-07-04",
-      "days": 3,
-      "airline": "FD",
-      "transfers": 0,
-      "gate": "Clickavia"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 10887,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-09-01",
-      "return": "2027-09-04",
-      "days": 4,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11235,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-06-01",
-      "return": "2027-06-04",
-      "days": 4,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "City.Travel"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11287,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-08-10",
-      "return": "2027-08-15",
-      "days": 6,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "Farera"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11657,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "DMK-OKA",
-      "depart": "2027-10-17",
-      "return": "2027-10-20",
-      "days": 3,
-      "airline": "FD",
-      "transfers": 0,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11714,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "BKK-OKA",
-      "depart": "2027-06-01",
-      "return": "2027-06-04",
-      "days": 4,
-      "airline": "HX",
-      "transfers": 1,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11842,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "DMK-KIX",
-      "depart": "2027-10-01",
-      "return": "2027-10-04",
-      "days": 4,
-      "airline": "XJ",
-      "transfers": 0,
-      "gate": "Kupi.com"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11856,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "DMK-OKA",
-      "depart": "2027-04-01",
-      "return": "2027-04-04",
-      "days": 3,
-      "airline": "FD",
-      "transfers": 0,
-      "gate": "City.Travel"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 11940,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-08-01",
-      "return": "2027-08-04",
-      "days": 4,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 12016,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-08-11",
-      "return": "2027-08-15",
-      "days": 5,
-      "airline": "SC",
-      "transfers": 1,
-      "gate": "Farera"
-    },
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "price_thb": 12068,
-      "origin": "BKK",
-      "dest_city": "TYO",
-      "city": "โตเกียว",
+      "checked_at": "2026-12-21T07:42:59.994Z",
+      "source": "google_flights",
       "route": "BKK-HND",
-      "depart": "2027-10-21",
-      "return": "2027-10-25",
-      "days": 4,
-      "airline": "VJ",
-      "transfers": 1,
-      "gate": "Mytrip.com"
-    }
-  ],
-  "cached": [
-    {
-      "checked_at": "2026-12-21T07:40:28.707Z",
-      "type": "one_way_out",
-      "route": "BKK-TYO",
-      "price_thb": 8010,
-      "airline": "Z2",
-      "gate": "Kiwi.com",
-      "transfers": 1,
-      "departure_at": "2027-05-02T20:05:00+07:00",
-      "return_at": ""
+      "per_person_thb": 16455,
+      "total_thb": 49365
     }
   ]
 }
