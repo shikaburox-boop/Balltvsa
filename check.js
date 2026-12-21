@@ -175,6 +175,36 @@ async function travelpayouts() {
   }
 }
 
+// ---------- Flexible-date search across Japan (cached fares) ----------
+const JP = { TYO: 'โตเกียว', OSA: 'โอซาก้า', FUK: 'ฟุกุโอกะ', CTS: 'ซัปโปโร', NGO: 'นาโกย่า', OKA: 'โอกินาว่า' };
+const FLEX = { minDays: 3, maxDays: 14, monthsAhead: 11, keep: 12 };
+let flex = [];
+async function flexSearch() {
+  const months = []; const d0 = new Date();
+  for (let i = 1; i <= FLEX.monthsAhead; i++) { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + i, 1)); months.push(d.toISOString().slice(0, 7)); }
+  const jobs = []; for (const o of CFG.origins) for (const d of Object.keys(JP)) for (const m of months) jobs.push({ o, d, m });
+  const found = []; let fails = 0, lastErr = '';
+  const headers = process.env.TRAVELPAYOUTS_TOKEN ? { 'X-Access-Token': process.env.TRAVELPAYOUTS_TOKEN } : {};
+  async function one(j) {
+    const q = new URLSearchParams({ origin: j.o, destination: j.d, departure_at: j.m, return_at: j.m, currency: 'thb', sorting: 'price', limit: '20', one_way: 'false', unique: 'false' });
+    try {
+      const r = await fetch(`${TP_BASE}?${q}`, { headers, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const x = await r.json(); if (!x.success) throw new Error('API ไม่สำเร็จ');
+      for (const t of x.data || []) {
+        const days = Math.round((new Date(t.return_at) - new Date(t.departure_at)) / 864e5);
+        if (days >= FLEX.minDays && days <= FLEX.maxDays) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '' });
+      }
+    } catch (e) { fails++; lastErr = e.message; }
+  }
+  const q = jobs.slice(); await Promise.all(Array.from({ length: 5 }, async () => { while (q.length) await one(q.shift()); }));
+  const seen = new Set();
+  flex = found.sort((a, b) => a.price_thb - b.price_thb).filter(x => { const k = [x.route, x.depart, x.return].join(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, FLEX.keep);
+  if (fails === jobs.length) add('travelpayouts_flex', 'JP', '', '', 'ERROR', `ค้นทุกเดือนไม่สำเร็จ: ${lastErr}`);
+  else if (!flex.length) add('travelpayouts_flex', 'JP', '', '', 'NO_DATA', 'ไม่มีราคาแคชไป-กลับ 3 ถึง 14 วัน');
+  else { const b = flex[0]; add('travelpayouts_flex', b.route, '', '', 'CACHED', `ถูกสุดทุกเดือน ${b.price_thb} THB ต่อตั๋ว ${b.city} ${b.depart} ถึง ${b.return} สาย ${b.airline} (แคช ไม่ใช่ราคาสด; ค้นพลาด ${fails}/${jobs.length})`); }
+}
+
 // ---------- main ----------
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROMIUM, headless: true, args: ['--no-sandbox'] });
@@ -185,6 +215,7 @@ async function travelpayouts() {
   }
   const promo = await facebook(browser);
   await travelpayouts();
+  await flexSearch();
   await browser.close();
 
   fs.mkdirSync(CFG.dir, { recursive: true });
@@ -201,6 +232,7 @@ async function travelpayouts() {
   fs.writeFileSync(CFG.json, JSON.stringify({
     updated: now, threshold_per_person_thb: CFG.threshold, adults: CFG.adults, depart: CFG.depart, return: CFG.ret,
     cached,
+    flex,
     promo: { ...promo, last_readable: promo.status === 'READABLE' ? promo : (prev.promo && prev.promo.last_readable) || null },
     latest: rows.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson === '' ? null : r.perPerson, total_thb: r.total === '' ? null : r.total, status: r.status, note: r.note })),
     history,
@@ -214,4 +246,6 @@ async function travelpayouts() {
     for (const h of hits) { console.log(`🚨 ALERT: ${h.source} ${h.route} ต่ำกว่า ${CFG.threshold} บาท/คน = ${h.perPerson} (รวม ${h.total})`); console.log(`::warning title=Tokyo fare below ${CFG.threshold}::${h.source} ${h.route} ${h.perPerson} THB/person`); }
     fs.writeFileSync(path.join(__dirname, 'ALERT.txt'), hits.map(h => `${now} ${h.source} ${h.route} ${h.perPerson}/pp ${h.total} total`).join('\n') + '\n');
   } else console.log(`ไม่พบราคาต่ำกว่า ${CFG.threshold} บาท/คน`);
+  const cheapCache = flex.filter(x => x.price_thb < CFG.threshold);
+  if (cheapCache.length) { cheapCache.forEach(x => console.log(`🚨 ALERT (แคช ยังไม่ยืนยันสด): ${x.city} ${x.route} ${x.depart} ถึง ${x.return} ${x.price_thb} THB ต่อตั๋ว`)); fs.appendFileSync(path.join(__dirname, 'ALERT.txt'), cheapCache.map(x => `${now} cache ${x.route} ${x.depart}-${x.return} ${x.price_thb}/ticket`).join('\n') + '\n'); }
 })();

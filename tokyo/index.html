@@ -64,6 +64,12 @@
     <p class="note" id="picksWhen"></p>
   </section>
 
+  <section class="card" id="flexWrap" aria-labelledby="flexTitle" hidden>
+    <h2 id="flexTitle">ถูกสุดทุกเดือน ไปญี่ปุ่น</h2>
+    <p class="note">ค้นไป-กลับ 3 ถึง 14 วันจาก BKK และ DMK ไปโตเกียว โอซาก้า ฟุกุโอกะ ซัปโปโร นาโกย่า โอกินาว่า ทุกเดือนใน 11 เดือนข้างหน้า ราคาแคชต่อ 1 ตั๋ว ไม่ใช่ราคาสด</p>
+    <div id="flexList"></div>
+  </section>
+
   <section class="card" id="cacheWrap" aria-labelledby="cacheTitle" hidden>
     <h2 id="cacheTitle">ราคาแคชจากตัวแทนขาย</h2>
     <p class="note">เป็นราคาเก็บไว้ ไม่ใช่ราคาสด และไม่ยืนยันที่นั่ง 3 ที่ ราคาต่อ 1 ตั๋ว ใช้เป็นแนวทางก่อนไปเช็กตอนจองจริง</p>
@@ -195,6 +201,11 @@ function renderPicks(p) {
     row.appendChild(pr); row.appendChild(el('small', null, x.note)); L.appendChild(row);
   });
 }
+function renderFlex(d) {
+  const f = d.flex || [], W = $('flexWrap'); W.hidden = !f.length; if (!f.length) return;
+  const L = clear($('flexList'));
+  f.forEach(x => { const row = el('div', 'pick'); row.appendChild(el('b', null, `${x.city} ${x.route} ${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`)); const ft = el('div', 'foot'); ft.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); ft.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง`)); ft.appendChild(el('span', null, `ผ่าน ${x.gate || 'ไม่ระบุ'}`)); row.appendChild(ft); L.appendChild(row); });
+}
 const CT = { round_trip: 'ไป-กลับ', one_way_out: 'เที่ยวไป', one_way_back: 'เที่ยวกลับ' };
 function renderCache(d) {
   const c = d.cached || [], W = $('cacheWrap'); W.hidden = !c.length; if (!c.length) return;
@@ -212,7 +223,7 @@ function renderRun(d) {
 function render(d) {
   DATA = d;
   const list = verified(d);
-  renderHead(d, list); renderFares(d); renderCache(d); renderTrend(d); renderPromo(d); renderRun(d);
+  renderHead(d, list); renderFares(d); renderFlex(d); renderCache(d); renderTrend(d); renderPromo(d); renderRun(d);
 }
 
 function load() {

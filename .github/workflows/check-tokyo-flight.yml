@@ -1,7 +1,7 @@
 name: check-tokyo-flight
 on:
   schedule:
-    - cron: '0 1 * * *'   # วันละ 1 ครั้ง 01:00 UTC = 08:00 เวลาไทย
+    - cron: '0 1,13 * * *'   # วันละ 2 ครั้ง 01:00 และ 13:00 UTC = 08:00 และ 20:00 เวลาไทย
   workflow_dispatch:
 permissions:
   contents: write
