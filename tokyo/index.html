@@ -3,75 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ตั๋วไป-กลับโตเกียว · ติดตามราคา</title>
+<title>ราคาตั๋วกรุงเทพฯ โตเกียว ไป-กลับ</title>
+<meta name="description" content="ติดตามราคาตั๋วเครื่องบินไป-กลับกรุงเทพฯ โตเกียว ผู้ใหญ่ 3 คน อัปเดตวันละครั้ง">
 <meta name="robots" content="noindex">
-<style>
-  :root {
-    --bg:#f4f6fb; --card:#ffffff; --fg:#0f172a; --muted:#64748b; --line:#e2e8f0;
-    --acc:#2563eb; --acc2:#7c3aed; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c;
-    --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0b1020; --card:#131a2e; --fg:#e8ecf8; --muted:#93a0bd; --line:#232d47;
-      --acc:#60a5fa; --acc2:#a78bfa; --ok:#4ade80; --okbg:#10321f; --warn:#fbbf24; --warnbg:#3a2a08; --bad:#f87171;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
-  }
-  * { box-sizing:border-box }
-  html { -webkit-text-size-adjust:100% }
-  body { margin:0; background:var(--bg); color:var(--fg);
-    font:16px/1.55 "Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif }
-  .hero { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff; padding:28px 16px 84px }
-  .wrap { max-width:760px; margin:0 auto }
-  .hero h1 { margin:0; font-size:24px; letter-spacing:-.2px }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
-  .chip { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); padding:3px 12px; border-radius:999px; font-size:14px }
-  main { max-width:760px; margin:-60px auto 0; padding:0 16px 40px }
-  .card { background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:20px; margin-bottom:16px }
-  .best .label { color:var(--muted); font-size:14px }
-  .best .price { font-size:44px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; margin:4px 0 2px }
-  .best .price small { font-size:18px; font-weight:500; color:var(--muted) }
-  .best .meta { color:var(--muted); font-size:14px }
-  .gauge { margin-top:14px }
-  .bar { height:10px; border-radius:99px; background:var(--line); position:relative; overflow:hidden }
-  .bar i { position:absolute; inset:0 auto 0 0; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)) }
-  .gtxt { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:6px }
-  .status { display:flex; gap:10px; align-items:flex-start; padding:14px 16px; border-radius:12px; font-size:15px; margin-bottom:16px }
-  .status.hit { background:var(--okbg); color:var(--ok); font-weight:600 }
-  .status.no { background:var(--warnbg); color:var(--warn) }
-  h2 { font-size:16px; margin:0 0 12px }
-  .routes { display:grid; gap:10px }
-  .route { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px }
-  .route .r { font-weight:600 } .route .s { color:var(--muted); font-size:13px }
-  .route .p { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; font-size:18px }
-  .route .p small { display:block; white-space:nowrap; font-weight:400; color:var(--muted); font-size:12px }
-  .route.top { border-color:var(--acc); }
-  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:99px; background:var(--acc); color:#fff; margin-left:6px; vertical-align:middle }
-  svg.spark { width:100%; height:72px; display:block }
-  .promo pre { white-space:pre-wrap; font:inherit; margin:8px 0; color:var(--fg) }
-  .promo a, .foot a { color:var(--acc); word-break:break-all }
-  details { color:var(--muted); font-size:14px }
-  summary { cursor:pointer; padding:4px 0 }
-  details ul { margin:6px 0 0; padding-left:20px }
-  .foot { color:var(--muted); font-size:13px; text-align:center; margin-top:8px }
-  .empty { color:var(--muted); text-align:center; padding:12px 0 }
-</style>
+<meta name="theme-color" content="#f3f4f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&family=Noto+Sans+Thai:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <h1>✈️ กรุงเทพฯ → โตเกียว ไป-กลับ</h1>
-  <div class="chips" id="chips"><span class="chip">กำลังโหลด…</span></div>
-</div></header>
 
-<main>
-  <section class="card best" id="best"></section>
-  <div id="status"></div>
+<header class="bar">
+  <div class="container">
+    <a class="brand" href="./" aria-label="ราคาตั๋วโตเกียว หน้าหลัก">ราคาตั๋วโตเกียว</a>
+    <div class="bar-right">
+      <span class="stamp" id="stamp" aria-live="polite"></span>
+      <button class="btn btn--primary" id="refresh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        โหลดใหม่
+      </button>
+    </div>
+  </div>
+</header>
 
-  <section class="card"><h2>ราคาล่าสุดแต่ละเส้นทาง</h2><div class="routes" id="routes"></div></section>
-  <section class="card" id="trendCard" hidden><h2>แนวโน้มราคาถูกสุด (ต่อคน)</h2><div id="trend"></div></section>
-  <section class="card promo" id="promoCard" hidden><h2>โปรโมชันเพิ่มเติม</h2><div id="promo"></div></section>
+<main class="container">
+  <section class="panel" aria-labelledby="routeTitle">
+    <h1 class="visually-hidden" id="routeTitle">เส้นทางกรุงเทพฯ ไป โตเกียว ไป-กลับ</h1>
+    <div class="route">
+      <div class="stop"><span class="code">BKK</span><span class="city">กรุงเทพฯ</span></div>
+      <div class="line" role="img" aria-label="เส้นทางบิน กรุงเทพฯ ไป โตเกียว">
+        <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      </div>
+      <div class="stop stop--end"><span class="code">TYO</span><span class="city">โตเกียว</span></div>
+    </div>
+    <div class="trip" id="trip">
+      <div><small>ไป</small><b id="tDepart">2 พ.ค. 2570</b></div>
+      <div><small>กลับ</small><b id="tReturn">9 พ.ค. 2570</b></div>
+      <div><small>ผู้โดยสาร</small><b id="tPax">ผู้ใหญ่ 3 คน</b></div>
+    </div>
+  </section>
 
-  <section class="card"><details id="run"><summary>รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runlist"></ul></details></section>
-  <p class="foot">ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด · ถ้าเว็บติด CAPTCHA/บล็อก จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ ไม่มีการเดาราคา</p>
+  <section id="plate" aria-live="polite">
+    <div class="panel"><div class="skel" aria-label="กำลังโหลดราคา"><i></i><i></i><i></i></div></div>
+    <noscript><div class="panel state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
+  </section>
+
+  <section class="board" id="boardWrap" aria-labelledby="boardTitle" hidden>
+    <div class="panel-head">
+      <h2 id="boardTitle">ราคาล่าสุดแต่ละเส้นทาง</h2>
+      <div class="seg" role="group" aria-label="แสดงราคา">
+        <button type="button" id="vPerson" aria-pressed="true">ต่อคน</button>
+        <button type="button" id="vTotal" aria-pressed="false">รวมทุกคน</button>
+      </div>
+    </div>
+    <table>
+      <caption class="visually-hidden">ราคาที่ยืนยันได้ล่าสุดของแต่ละเส้นทาง เรียงจากถูกไปแพง</caption>
+      <thead><tr><th scope="col">เส้นทาง</th><th scope="col" class="r" id="thMain">ต่อคน (บาท)</th><th scope="col" class="r" id="thOther">รวมทุกคน (บาท)</th><th scope="col" class="r">อัปเดต</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="trendWrap" aria-labelledby="trendTitle" hidden>
+    <div class="panel-head"><h2 id="trendTitle">แนวโน้มราคาถูกสุดต่อคน</h2></div>
+    <div class="trend" id="trend"></div>
+  </section>
+
+  <section class="panel" id="promoWrap" aria-labelledby="promoTitle" hidden>
+    <div class="panel-head"><h2 id="promoTitle">โปรโมชันเพิ่มเติม</h2></div>
+    <div class="promo" id="promo"></div>
+  </section>
+
+  <section class="panel" id="runWrap" hidden>
+    <details class="run"><summary id="runSum">รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runList"></ul></details>
+  </section>
+
+  <p class="note">ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บใดอ่านราคาไม่ได้รอบนี้ หน้านี้จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ และไม่เดาราคา</p>
 </main>
 
 <script>
@@ -79,77 +86,117 @@ const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString('th-TH');
 const when = s => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
 const dshort = s => new Date(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
-const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const dTH = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
+const SRC = { google_flights: 'Google Flights' };
 
-fetch('./prices.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+let DATA = null;
+let view = location.hash === '#total' ? 'total' : 'person';
+
+function setView(v, push) {
+  view = v;
+  $('vPerson').setAttribute('aria-pressed', String(v === 'person'));
+  $('vTotal').setAttribute('aria-pressed', String(v === 'total'));
+  if (push) history.replaceState(null, '', v === 'total' ? '#total' : location.pathname + location.search);
+  if (DATA) renderRows(DATA);
+}
+$('vPerson').addEventListener('click', () => setView('person', true));
+$('vTotal').addEventListener('click', () => setView('total', true));
+window.addEventListener('hashchange', () => setView(location.hash === '#total' ? 'total' : 'person', false));
+
+function verified(d) {
+  const last = {}; d.history.forEach(r => { last[r.source + '|' + r.route] = r; });
+  return Object.values(last).sort((a, b) => a.per_person_thb - b.per_person_thb);
+}
+
+function stateBox(title, text, withRetry) {
+  const box = el('div', 'panel state'); box.appendChild(el('h2', null, title)); box.appendChild(el('p', null, text));
+  if (withRetry) { const b = el('button', 'btn', 'ลองอีกครั้ง'); b.type = 'button'; b.addEventListener('click', load); box.appendChild(b); }
+  return box;
+}
+
+function renderPlate(d, list) {
+  const P = clear($('plate'));
   const T = d.threshold_per_person_thb;
-  const chips = $('chips'); chips.textContent = '';
-  [`ไป ${dTH(d.depart)}`, `กลับ ${dTH(d.return)}`, `ผู้ใหญ่ ${d.adults} คน`, `เป้า < ${fmt(T)} บาท/คน`].forEach(t => chips.appendChild(el('span', 'chip', t)));
+  if (!list.length) { P.appendChild(stateBox('ยังไม่มีราคาที่ยืนยันได้', 'รอบเช็กถัดไปจะลองดึงราคาอีกครั้ง ราคาจะขึ้นที่นี่ทันทีที่อ่านได้จริง', false)); return; }
+  const b = list[0], plate = el('div', 'plate');
+  plate.appendChild(el('small', null, 'ถูกสุดที่ยืนยันได้'));
+  const fare = el('div', 'fare'); fare.appendChild(el('span', 'figure', fmt(b.per_person_thb))); fare.appendChild(el('span', 'unit', 'บาท ต่อคน')); plate.appendChild(fare);
+  plate.appendChild(el('div', 'plate-meta', `เส้นทาง ${b.route} รวม ${d.adults} คน ${fmt(b.total_thb)} บาท อัปเดต ${when(b.checked_at)}`));
+  const meter = el('div', 'meter'); meter.setAttribute('role', 'img'); meter.setAttribute('aria-label', `ราคาเทียบเป้า ${fmt(T)} บาทต่อคน`);
+  const fill = document.createElement('i'); fill.style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%'; meter.appendChild(fill); plate.appendChild(meter);
+  const gap = b.per_person_thb - T, mt = el('div', 'meter-text'); mt.appendChild(el('span', null, gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาทต่อคนถึงเป้า` : 'ต่ำกว่าเป้าแล้ว')); mt.appendChild(el('span', null, `เป้า ${fmt(T)}`)); plate.appendChild(mt);
+  const hit = list.filter(r => r.per_person_thb < T);
+  if (hit.length) plate.appendChild(el('div', 'alert', `พบราคาต่ำกว่า ${fmt(T)} บาทต่อคน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', ')));
+  P.appendChild(plate);
+}
 
-  // last verified price per source+route
-  const lastOk = {}; d.history.forEach(r => { lastOk[r.source + '|' + r.route] = r; });
-  const list = Object.values(lastOk).sort((a, b) => a.per_person_thb - b.per_person_thb);
-
-  const best = $('best');
-  if (!list.length) {
-    best.appendChild(el('div', 'empty', 'ยังไม่มีราคาที่ยืนยันได้ — รอรอบเช็กถัดไป'));
-  } else {
-    const b = list[0];
-    best.appendChild(el('div', 'label', 'ถูกสุดที่ยืนยันได้ (ต่อคน)'));
-    const p = el('div', 'price', fmt(b.per_person_thb) + ' '); p.appendChild(el('small', null, 'บาท'));
-    best.appendChild(p);
-    best.appendChild(el('div', 'meta', `${b.route} · รวม ${d.adults} คน ${fmt(b.total_thb)} บาท · อัปเดต ${when(b.checked_at)}`));
-    const g = el('div', 'gauge'); const bar = el('div', 'bar'); const fill = document.createElement('i');
-    fill.style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%'; bar.appendChild(fill); g.appendChild(bar);
-    const gap = b.per_person_thb - T;
-    const gt = el('div', 'gtxt'); gt.appendChild(el('span', null, gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาท/คน ถึงเป้า` : 'ต่ำกว่าเป้าแล้ว 🎉')); gt.appendChild(el('span', null, `เป้า ${fmt(T)}`));
-    g.appendChild(gt); best.appendChild(g);
-
-    const hit = list.filter(r => r.per_person_thb < T);
-    $('status').appendChild(Object.assign(el('div', 'status ' + (hit.length ? 'hit' : 'no'), hit.length ? `🚨 พบราคาต่ำกว่า ${fmt(T)} บาท/คน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', ') : `ยังไม่พบราคาต่ำกว่า ${fmt(T)} บาท/คน`)));
-  }
-
-  const R = $('routes');
+function renderRows(d) {
+  const list = verified(d), R = clear($('rows')), W = $('boardWrap');
+  W.hidden = !list.length; if (!list.length) return;
+  const total = view === 'total';
+  $('thMain').textContent = total ? `รวม ${d.adults} คน (บาท)` : 'ต่อคน (บาท)';
+  $('thOther').textContent = total ? 'ต่อคน (บาท)' : `รวม ${d.adults} คน (บาท)`;
   list.forEach((r, i) => {
-    const row = el('div', 'route' + (i === 0 ? ' top' : ''));
-    const l = el('div'); const n = el('div', 'r', r.route); if (i === 0) n.appendChild(el('span', 'tag', 'ถูกสุด'));
-    l.appendChild(n); l.appendChild(el('div', 's', `${r.source === 'google_flights' ? 'Google Flights' : r.source} · ${when(r.checked_at)}`));
-    const pr = el('div', 'p', fmt(r.per_person_thb)); pr.appendChild(el('small', null, `รวม ${fmt(r.total_thb)}`));
-    row.append(l, pr); R.appendChild(row);
+    const tr = document.createElement('tr');
+    const dest = el('td', 'dest', r.route); if (i === 0) dest.appendChild(el('span', 'tag', 'ถูกสุด'));
+    dest.appendChild(el('span', 'src', SRC[r.source] || r.source));
+    const main = el('td', 'r price', fmt(total ? r.total_thb : r.per_person_thb));
+    const other = el('td', 'r other', fmt(total ? r.per_person_thb : r.total_thb));
+    const w = el('td', 'r when', when(r.checked_at));
+    tr.append(dest, main, other, w); R.appendChild(tr);
   });
-  if (!list.length) R.appendChild(el('div', 'empty', 'ไม่มีข้อมูล'));
+}
 
-  // trend: cheapest verified price per check time
-  const byTime = {}; d.history.forEach(r => { const k = r.checked_at.slice(0, 10); byTime[k] = Math.min(byTime[k] ?? Infinity, r.per_person_thb); });
-  const pts = Object.entries(byTime).sort();
-  if (pts.length >= 2) {
-    $('trendCard').hidden = false;
-    const W = 600, H = 72, pad = 6, vals = pts.map(p => p[1]), lo = Math.min(...vals, T), hi = Math.max(...vals);
-    const x = i => pad + i * (W - 2 * pad) / (pts.length - 1), y = v => H - pad - (v - lo) / ((hi - lo) || 1) * (H - 2 * pad);
-    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none');
-    const line = document.createElementNS(NS, 'polyline'); line.setAttribute('points', pts.map((p, i) => `${x(i)},${y(p[1])}`).join(' '));
-    line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--acc)'); line.setAttribute('stroke-width', '3'); line.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(line);
-    if (T >= lo && T <= hi) { const t = document.createElementNS(NS, 'line'); t.setAttribute('x1', 0); t.setAttribute('x2', W); t.setAttribute('y1', y(T)); t.setAttribute('y2', y(T)); t.setAttribute('stroke', 'var(--ok)'); t.setAttribute('stroke-dasharray', '6 6'); t.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(t); }
-    $('trend').appendChild(svg);
-    const cap = el('div', 'gtxt'); cap.appendChild(el('span', null, `${dshort(pts[0][0])}: ${fmt(pts[0][1])}`)); cap.appendChild(el('span', null, `${dshort(pts[pts.length - 1][0])}: ${fmt(pts[pts.length - 1][1])}`)); $('trend').appendChild(cap);
-  }
+function renderTrend(d) {
+  const by = {}; d.history.forEach(r => { const k = r.checked_at.slice(0, 10); by[k] = Math.min(by[k] ?? Infinity, r.per_person_thb); });
+  const pts = Object.entries(by).sort(), W = $('trendWrap'); W.hidden = pts.length < 2; if (pts.length < 2) return;
+  const T = d.threshold_per_person_thb, vals = pts.map(p => p[1]), lo = Math.min(...vals, T), hi = Math.max(...vals);
+  const w = 600, h = 80, pad = 6, x = i => pad + i * (w - 2 * pad) / (pts.length - 1), y = v => h - pad - (v - lo) / ((hi - lo) || 1) * (h - 2 * pad);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'กราฟราคาถูกสุดต่อคนรายวัน เส้นประคือเป้าหมาย');
+  const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map((p, i) => `${x(i)},${y(p[1])}`).join(' ')); svg.appendChild(pl);
+  if (T >= lo && T <= hi) { const t = document.createElementNS(NS, 'line'); t.setAttribute('x1', 0); t.setAttribute('x2', w); t.setAttribute('y1', y(T)); t.setAttribute('y2', y(T)); svg.appendChild(t); }
+  const box = clear($('trend')); box.appendChild(svg);
+  const ends = el('div', 'ends'); ends.appendChild(el('span', null, `${dshort(pts[0][0])} ${fmt(pts[0][1])}`)); ends.appendChild(el('span', null, `${dshort(pts[pts.length - 1][0])} ${fmt(pts[pts.length - 1][1])}`)); box.appendChild(ends);
+}
 
-  // promo: show only when we actually have readable content
-  const pr = d.promo, src = pr && (pr.status === 'READABLE' ? pr : pr.last_readable);
-  if (src && (src.text || (src.links || []).length || (src.prices || []).length)) {
-    $('promoCard').hidden = false; const P = $('promo');
-    P.appendChild(el('div', 'meta', `ข้อมูลจาก Facebook · อ่านเมื่อ ${when(src.checked_at)}`));
-    if (src.text) P.appendChild(el('pre', null, src.text));
-    if (src.prices && src.prices.length) P.appendChild(el('div', null, 'ราคาที่กล่าวถึง: ' + src.prices.join(', ')));
-    (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
-  }
+function renderPromo(d) {
+  const pr = d.promo, src = pr && (pr.status === 'READABLE' ? pr : pr.last_readable), W = $('promoWrap');
+  const ok = src && (src.text || (src.links || []).length || (src.prices || []).length); W.hidden = !ok; if (!ok) return;
+  const P = clear($('promo')); P.appendChild(el('div', 'note', `ข้อมูลจาก Facebook อ่านเมื่อ ${when(src.checked_at)}`));
+  if (src.text) P.appendChild(el('pre', null, src.text));
+  if (src.prices && src.prices.length) P.appendChild(el('div', null, 'ราคาที่กล่าวถึง ' + src.prices.join(', ')));
+  (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
+}
 
-  // last run details (collapsed)
-  const RL = $('runlist'); $('run').querySelector('summary').textContent = `รายละเอียดการเช็กรอบล่าสุด · ${when(d.updated)}`;
-  d.latest.forEach(r => RL.appendChild(el('li', null, `${r.source} ${r.route}: ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาท/คน' : ''}`)));
-  if (pr) RL.appendChild(el('li', null, `facebook: ${pr.status}`));
-}).catch(e => { const c = $('chips'); c.textContent = ''; c.appendChild(el('span', 'chip', 'โหลด prices.json ไม่สำเร็จ: ' + e.message)); });
+function renderRun(d) {
+  $('runWrap').hidden = false; $('runSum').textContent = `รายละเอียดการเช็กรอบล่าสุด ${when(d.updated)}`;
+  const L = clear($('runList'));
+  d.latest.forEach(r => L.appendChild(el('li', null, `${SRC[r.source] || r.source} ${r.route} ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาทต่อคน' : ''}`)));
+  if (d.promo) L.appendChild(el('li', null, `Facebook ${d.promo.status}`));
+}
+
+function render(d) {
+  DATA = d;
+  $('tDepart').textContent = dTH(d.depart); $('tReturn').textContent = dTH(d.return); $('tPax').textContent = `ผู้ใหญ่ ${d.adults} คน`;
+  $('stamp').textContent = 'อัปเดต ' + when(d.updated);
+  const list = verified(d);
+  renderPlate(d, list); renderRows(d); renderTrend(d); renderPromo(d); renderRun(d);
+}
+
+function load() {
+  const btn = $('refresh'); btn.disabled = true;
+  const P = clear($('plate')); const sk = el('div', 'panel'); const s = el('div', 'skel'); s.setAttribute('aria-label', 'กำลังโหลดราคา'); s.append(document.createElement('i'), document.createElement('i'), document.createElement('i')); sk.appendChild(s); P.appendChild(sk);
+  fetch('./prices.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(e => { const Q = clear($('plate')); Q.appendChild(stateBox('โหลดราคาไม่สำเร็จ', `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`, true)); $('boardWrap').hidden = true; })
+    .finally(() => { btn.disabled = false; });
+}
+$('refresh').addEventListener('click', load);
+setView(view, false);
+load();
 </script>
 </body>
 </html>
