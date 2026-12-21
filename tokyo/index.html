@@ -4,83 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ตั๋วไป-กลับโตเกียว · ติดตามราคา</title>
+<meta name="robots" content="noindex">
 <style>
-  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --acc:#2563eb; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161412; --fg:#f5f5f4; --muted:#a8a29e; --line:#33302d; --card:#1f1c1a; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --acc:#60a5fa; } }
+  :root {
+    --bg:#f4f6fb; --card:#ffffff; --fg:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --acc:#2563eb; --acc2:#7c3aed; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1020; --card:#131a2e; --fg:#e8ecf8; --muted:#93a0bd; --line:#232d47;
+      --acc:#60a5fa; --acc2:#a78bfa; --ok:#4ade80; --okbg:#10321f; --warn:#fbbf24; --warnbg:#3a2a08; --bad:#f87171;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+  }
   * { box-sizing:border-box }
-  body { margin:0; font:15px/1.5 system-ui,"Noto Sans Thai",sans-serif; background:var(--bg); color:var(--fg) }
-  main { max-width:860px; margin:0 auto; padding:24px 16px 48px }
-  h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 8px }
-  .sub { color:var(--muted); margin:0 0 16px }
-  .banner { padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); margin:12px 0 }
-  .banner.hit { border-color:var(--ok); } .banner.hit strong { color:var(--ok) }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px }
-  .card .k { color:var(--muted); font-size:13px } .card .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden }
-  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top }
-  th { color:var(--muted); font-weight:500 } td.n { text-align:right; font-variant-numeric:tabular-nums }
-  .OK { color:var(--ok) } .BLOCKED,.ERROR { color:var(--bad) } .UNVERIFIED { color:var(--warn) }
-  .scroll { overflow-x:auto } small { color:var(--muted) }
+  html { -webkit-text-size-adjust:100% }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.55 "Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif }
+  .hero { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff; padding:28px 16px 84px }
+  .wrap { max-width:760px; margin:0 auto }
+  .hero h1 { margin:0; font-size:24px; letter-spacing:-.2px }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+  .chip { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); padding:3px 12px; border-radius:999px; font-size:14px }
+  main { max-width:760px; margin:-60px auto 0; padding:0 16px 40px }
+  .card { background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:20px; margin-bottom:16px }
+  .best .label { color:var(--muted); font-size:14px }
+  .best .price { font-size:44px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; margin:4px 0 2px }
+  .best .price small { font-size:18px; font-weight:500; color:var(--muted) }
+  .best .meta { color:var(--muted); font-size:14px }
+  .gauge { margin-top:14px }
+  .bar { height:10px; border-radius:99px; background:var(--line); position:relative; overflow:hidden }
+  .bar i { position:absolute; inset:0 auto 0 0; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)) }
+  .gtxt { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:6px }
+  .status { display:flex; gap:10px; align-items:flex-start; padding:14px 16px; border-radius:12px; font-size:15px; margin-bottom:16px }
+  .status.hit { background:var(--okbg); color:var(--ok); font-weight:600 }
+  .status.no { background:var(--warnbg); color:var(--warn) }
+  h2 { font-size:16px; margin:0 0 12px }
+  .routes { display:grid; gap:10px }
+  .route { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px }
+  .route .r { font-weight:600 } .route .s { color:var(--muted); font-size:13px }
+  .route .p { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; font-size:18px }
+  .route .p small { display:block; white-space:nowrap; font-weight:400; color:var(--muted); font-size:12px }
+  .route.top { border-color:var(--acc); }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:99px; background:var(--acc); color:#fff; margin-left:6px; vertical-align:middle }
+  svg.spark { width:100%; height:72px; display:block }
+  .promo pre { white-space:pre-wrap; font:inherit; margin:8px 0; color:var(--fg) }
+  .promo a, .foot a { color:var(--acc); word-break:break-all }
+  details { color:var(--muted); font-size:14px }
+  summary { cursor:pointer; padding:4px 0 }
+  details ul { margin:6px 0 0; padding-left:20px }
+  .foot { color:var(--muted); font-size:13px; text-align:center; margin-top:8px }
+  .empty { color:var(--muted); text-align:center; padding:12px 0 }
 </style>
 </head>
 <body>
+<header class="hero"><div class="wrap">
+  <h1>✈️ กรุงเทพฯ → โตเกียว ไป-กลับ</h1>
+  <div class="chips" id="chips"><span class="chip">กำลังโหลด…</span></div>
+</div></header>
+
 <main>
-  <h1>ตั๋วไป-กลับโตเกียว (NRT/HND)</h1>
-  <p class="sub" id="meta">กำลังโหลด…</p>
-  <div id="banner"></div>
-  <div class="cards" id="cards"></div>
-  <h2>ราคาล่าสุดที่ยืนยันแล้ว (สถานะ OK) ของแต่ละเส้นทาง</h2>
-  <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>อัปเดตเมื่อ</th></tr></thead><tbody id="lastok"></tbody></table></div>
-  <p><small>ถ้ารอบล่าสุดของเส้นทางไหนติด CAPTCHA/บล็อก จะยังแสดงราคา OK ครั้งล่าสุดพร้อมวันที่ ไม่มีการเดาราคาใหม่</small></p>
-  <h2>โปรโมชันเพิ่มเติม (Facebook)</h2>
-  <div class="banner" id="promo">กำลังโหลด…</div>
-  <h2>ผลการเช็กรอบล่าสุด</h2>
-  <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody id="latest"></tbody></table></div>
-  <h2>ประวัติราคาที่ยืนยันแล้ว</h2>
-  <div class="scroll"><table><thead><tr><th>เวลาเช็ก</th><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน</th><th class="n">รวม</th></tr></thead><tbody id="hist"></tbody></table></div>
-  <p><small>ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บติด CAPTCHA/บล็อกจะแสดงสถานะ BLOCKED/ERROR และไม่มีการเดาราคา</small></p>
+  <section class="card best" id="best"></section>
+  <div id="status"></div>
+
+  <section class="card"><h2>ราคาล่าสุดแต่ละเส้นทาง</h2><div class="routes" id="routes"></div></section>
+  <section class="card" id="trendCard" hidden><h2>แนวโน้มราคาถูกสุด (ต่อคน)</h2><div id="trend"></div></section>
+  <section class="card promo" id="promoCard" hidden><h2>โปรโมชันเพิ่มเติม</h2><div id="promo"></div></section>
+
+  <section class="card"><details id="run"><summary>รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runlist"></ul></details></section>
+  <p class="foot">ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด · ถ้าเว็บติด CAPTCHA/บล็อก จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ ไม่มีการเดาราคา</p>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
-const fmt = n => n == null ? '–' : Number(n).toLocaleString('th-TH');
-const td = (txt, cls) => { const e = document.createElement('td'); e.textContent = txt; if (cls) e.className = cls; return e; };
-const row = cells => { const tr = document.createElement('tr'); cells.forEach(c => tr.appendChild(c)); return tr; };
+const fmt = n => Number(n).toLocaleString('th-TH');
 const when = s => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
+const dshort = s => new Date(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const dTH = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
 
 fetch('./prices.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-  $('meta').textContent = `ไป ${d.depart} · กลับ ${d.return} · ผู้ใหญ่ ${d.adults} คน · อัปเดตล่าสุด ${when(d.updated)}`;
-  const ok = d.latest.filter(r => r.status === 'OK');
-  const hits = ok.filter(r => r.per_person_thb < d.threshold_per_person_thb);
-  const b = $('banner'); const box = document.createElement('div'); box.className = 'banner' + (hits.length ? ' hit' : '');
-  if (hits.length) { const s = document.createElement('strong'); s.textContent = 'พบราคาต่ำกว่า ' + fmt(d.threshold_per_person_thb) + ' บาท/คน: '; box.appendChild(s); box.appendChild(document.createTextNode(hits.map(h => `${h.source} ${h.route} ${fmt(h.per_person_thb)}`).join(', '))); }
-  else box.textContent = `ยังไม่พบราคาต่ำกว่า ${fmt(d.threshold_per_person_thb)} บาท/คน` + (ok.length ? '' : ' (รอบล่าสุดไม่มีราคาที่ยืนยันได้)');
-  b.appendChild(box);
-  const cards = $('cards');
-  const card = (k, v) => { const c = document.createElement('div'); c.className = 'card'; const a = document.createElement('div'); a.className = 'k'; a.textContent = k; const z = document.createElement('div'); z.className = 'v'; z.textContent = v; c.append(a, z); cards.appendChild(c); };
-  if (ok.length) { const m = ok.reduce((a, c) => c.per_person_thb < a.per_person_thb ? c : a); card('ถูกสุดรอบล่าสุด (ต่อคน)', fmt(m.per_person_thb) + ' ฿'); card('เส้นทาง / เว็บ', m.route + ' · ' + m.source); card('รวม ' + d.adults + ' คน', fmt(m.total_thb) + ' ฿'); }
-  const P = $('promo'); P.textContent = '';
-  const pr = d.promo;
-  if (!pr) P.textContent = 'ยังไม่มีข้อมูลโปรโมชัน';
-  else {
-    const line = (t) => { const e = document.createElement('div'); e.textContent = t; P.appendChild(e); return e; };
-    line(`สถานะรอบล่าสุด: ${pr.status}${pr.note ? ' · ' + pr.note : ''} · ${when(pr.checked_at)}`).className = pr.status === 'READABLE' ? 'OK' : 'UNVERIFIED';
-    const src = pr.status === 'READABLE' ? pr : pr.last_readable;
-    if (src) {
-      if (src !== pr) line(`แสดงข้อมูลที่อ่านได้ครั้งล่าสุด (${when(src.checked_at)})`).style.marginTop = '8px';
-      if (src.text) { const t = document.createElement('pre'); t.style.cssText = 'white-space:pre-wrap;font:inherit;margin:8px 0'; t.textContent = src.text; P.appendChild(t); }
-      if (src.prices && src.prices.length) line('ราคาที่กล่าวถึง: ' + src.prices.join(', '));
-      (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = document.createElement('a'); a.href = x.href; a.textContent = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = document.createElement('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
-    }
-    const a = document.createElement('a'); a.href = pr.url; a.textContent = 'เปิดลิงก์ Facebook ต้นทาง'; a.target = '_blank'; a.rel = 'noopener noreferrer'; const w = document.createElement('div'); w.style.marginTop = '8px'; w.appendChild(a); P.appendChild(w);
-  }
+  const T = d.threshold_per_person_thb;
+  const chips = $('chips'); chips.textContent = '';
+  [`ไป ${dTH(d.depart)}`, `กลับ ${dTH(d.return)}`, `ผู้ใหญ่ ${d.adults} คน`, `เป้า < ${fmt(T)} บาท/คน`].forEach(t => chips.appendChild(el('span', 'chip', t)));
+
+  // last verified price per source+route
   const lastOk = {}; d.history.forEach(r => { lastOk[r.source + '|' + r.route] = r; });
-  const K = $('lastok'); const lo = Object.values(lastOk).sort((a, b) => a.per_person_thb - b.per_person_thb);
-  if (!lo.length) { const tr = document.createElement('tr'); const c = td('ยังไม่มีราคาที่ยืนยันได้'); c.colSpan = 5; tr.appendChild(c); K.appendChild(tr); }
-  lo.forEach(r => K.appendChild(row([td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n'), td(when(r.checked_at))])));
-  const L = $('latest'); d.latest.forEach(r => L.appendChild(row([td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n'), td(r.status, r.status), td(r.note || '')])));
-  const H = $('hist'); d.history.slice().reverse().slice(0, 200).forEach(r => H.appendChild(row([td(when(r.checked_at)), td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n')])));
-}).catch(e => { $('meta').textContent = 'โหลด prices.json ไม่สำเร็จ: ' + e.message + ' (ยังไม่เคยรันสคริปต์ หรือเปิดไฟล์ผ่าน file://)'; });
+  const list = Object.values(lastOk).sort((a, b) => a.per_person_thb - b.per_person_thb);
+
+  const best = $('best');
+  if (!list.length) {
+    best.appendChild(el('div', 'empty', 'ยังไม่มีราคาที่ยืนยันได้ — รอรอบเช็กถัดไป'));
+  } else {
+    const b = list[0];
+    best.appendChild(el('div', 'label', 'ถูกสุดที่ยืนยันได้ (ต่อคน)'));
+    const p = el('div', 'price', fmt(b.per_person_thb) + ' '); p.appendChild(el('small', null, 'บาท'));
+    best.appendChild(p);
+    best.appendChild(el('div', 'meta', `${b.route} · รวม ${d.adults} คน ${fmt(b.total_thb)} บาท · อัปเดต ${when(b.checked_at)}`));
+    const g = el('div', 'gauge'); const bar = el('div', 'bar'); const fill = document.createElement('i');
+    fill.style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%'; bar.appendChild(fill); g.appendChild(bar);
+    const gap = b.per_person_thb - T;
+    const gt = el('div', 'gtxt'); gt.appendChild(el('span', null, gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาท/คน ถึงเป้า` : 'ต่ำกว่าเป้าแล้ว 🎉')); gt.appendChild(el('span', null, `เป้า ${fmt(T)}`));
+    g.appendChild(gt); best.appendChild(g);
+
+    const hit = list.filter(r => r.per_person_thb < T);
+    $('status').appendChild(Object.assign(el('div', 'status ' + (hit.length ? 'hit' : 'no'), hit.length ? `🚨 พบราคาต่ำกว่า ${fmt(T)} บาท/คน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', ') : `ยังไม่พบราคาต่ำกว่า ${fmt(T)} บาท/คน`)));
+  }
+
+  const R = $('routes');
+  list.forEach((r, i) => {
+    const row = el('div', 'route' + (i === 0 ? ' top' : ''));
+    const l = el('div'); const n = el('div', 'r', r.route); if (i === 0) n.appendChild(el('span', 'tag', 'ถูกสุด'));
+    l.appendChild(n); l.appendChild(el('div', 's', `${r.source === 'google_flights' ? 'Google Flights' : r.source} · ${when(r.checked_at)}`));
+    const pr = el('div', 'p', fmt(r.per_person_thb)); pr.appendChild(el('small', null, `รวม ${fmt(r.total_thb)}`));
+    row.append(l, pr); R.appendChild(row);
+  });
+  if (!list.length) R.appendChild(el('div', 'empty', 'ไม่มีข้อมูล'));
+
+  // trend: cheapest verified price per check time
+  const byTime = {}; d.history.forEach(r => { const k = r.checked_at.slice(0, 10); byTime[k] = Math.min(byTime[k] ?? Infinity, r.per_person_thb); });
+  const pts = Object.entries(byTime).sort();
+  if (pts.length >= 2) {
+    $('trendCard').hidden = false;
+    const W = 600, H = 72, pad = 6, vals = pts.map(p => p[1]), lo = Math.min(...vals, T), hi = Math.max(...vals);
+    const x = i => pad + i * (W - 2 * pad) / (pts.length - 1), y = v => H - pad - (v - lo) / ((hi - lo) || 1) * (H - 2 * pad);
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none');
+    const line = document.createElementNS(NS, 'polyline'); line.setAttribute('points', pts.map((p, i) => `${x(i)},${y(p[1])}`).join(' '));
+    line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--acc)'); line.setAttribute('stroke-width', '3'); line.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(line);
+    if (T >= lo && T <= hi) { const t = document.createElementNS(NS, 'line'); t.setAttribute('x1', 0); t.setAttribute('x2', W); t.setAttribute('y1', y(T)); t.setAttribute('y2', y(T)); t.setAttribute('stroke', 'var(--ok)'); t.setAttribute('stroke-dasharray', '6 6'); t.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(t); }
+    $('trend').appendChild(svg);
+    const cap = el('div', 'gtxt'); cap.appendChild(el('span', null, `${dshort(pts[0][0])}: ${fmt(pts[0][1])}`)); cap.appendChild(el('span', null, `${dshort(pts[pts.length - 1][0])}: ${fmt(pts[pts.length - 1][1])}`)); $('trend').appendChild(cap);
+  }
+
+  // promo: show only when we actually have readable content
+  const pr = d.promo, src = pr && (pr.status === 'READABLE' ? pr : pr.last_readable);
+  if (src && (src.text || (src.links || []).length || (src.prices || []).length)) {
+    $('promoCard').hidden = false; const P = $('promo');
+    P.appendChild(el('div', 'meta', `ข้อมูลจาก Facebook · อ่านเมื่อ ${when(src.checked_at)}`));
+    if (src.text) P.appendChild(el('pre', null, src.text));
+    if (src.prices && src.prices.length) P.appendChild(el('div', null, 'ราคาที่กล่าวถึง: ' + src.prices.join(', ')));
+    (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
+  }
+
+  // last run details (collapsed)
+  const RL = $('runlist'); $('run').querySelector('summary').textContent = `รายละเอียดการเช็กรอบล่าสุด · ${when(d.updated)}`;
+  d.latest.forEach(r => RL.appendChild(el('li', null, `${r.source} ${r.route}: ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาท/คน' : ''}`)));
+  if (pr) RL.appendChild(el('li', null, `facebook: ${pr.status}`));
+}).catch(e => { const c = $('chips'); c.textContent = ''; c.appendChild(el('span', 'chip', 'โหลด prices.json ไม่สำเร็จ: ' + e.message)); });
 </script>
 </body>
 </html>
