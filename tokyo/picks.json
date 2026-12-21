@@ -7,42 +7,60 @@
       "title": "โอซาก้า BKK ไป KIX 1 ถึง 4 ก.ค. 2027 (4 วัน) สาย MM บินตรง",
       "per_person_thb": 10259,
       "total_thb": 30777,
-      "note": "ถูกสุดทุกเดือนในแคช (ผ่าน Trip.com) ต่อ 1 ตั๋ว ผมยังเช็กราคาสดและที่นั่งครบ 3 ที่ไม่ได้ เพราะ Google Flights บล็อกการค้นหารอบนี้"
+      "note": "ถูกสุดทุกเดือนในแคช (ผ่าน Trip.com) ต่อ 1 ตั๋ว ผมยังเช็กราคาสดและที่นั่งครบ 3 ที่ไม่ได้ เพราะ Google Flights บล็อกการค้นหารอบนี้",
+      "links": [
+        "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDctMDFqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA3LTA0agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+        "https://www.aviasales.com/search/BKK0107KIX04071?t=MM18144015001814430600000365BKKKIX18147276001814742600000370KIXBKK_7b9cd72bf3b1952d4d3dbba48a222920_25069&search_date=14122026&expected_price_uuid=01a27578-6d85-8031-69bb-665eba30fa49&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=3tVcHLoowNwW93UfYNltbQ&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=thb&expected_price=10259"
+      ]
     },
     {
       "kind": "cache",
       "title": "โตเกียว BKK ไป HND 21 ถึง 25 ต.ค. 2027 (4 วัน) สาย VJ แวะ 1 ครั้ง",
       "per_person_thb": 12068,
       "total_thb": 36204,
-      "note": "ถูกสุดสำหรับโตเกียวในแคชทุกเดือน (ผ่าน Mytrip.com) ต่อ 1 ตั๋ว ยังไม่ยืนยันสด"
+      "note": "ถูกสุดสำหรับโตเกียวในแคชทุกเดือน (ผ่าน Mytrip.com) ต่อ 1 ตั๋ว ยังไม่ยืนยันสด",
+      "links": [
+        "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMTAtMjFqBRIDQktLcgUSA0hORBoaEgoyMDI3LTEwLTI1agUSA0hORHIFEgNCS0tAAUABQAFIAZgBAQ",
+        "https://www.aviasales.com/search/BKK2110HND25101?t=VJ18241182001824166800000690BKKSGNHND18244296001824468300000765HNDSGNBKK_5a3fd9a7fed53f73dbe769521f50ba24_29388&search_date=18122026&expected_price_uuid=01a287e1-26a5-8030-a7d0-25fd3b1b80f3&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=ZsmP477aSSFx1YoESm2k1g&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=thb&expected_price=12068"
+      ]
     },
     {
       "kind": "user",
       "title": "BKK ไป NRT 2 ถึง 9 พ.ค. 2027 สาย Xiamen Airlines แวะ 1 ครั้งทั้งไปและกลับ",
       "per_person_thb": 13220,
       "total_thb": 39660,
-      "note": "ราคาจากหน้าจอแอปที่คุณส่งมา ผมยังเช็กซ้ำเองไม่ได้ ไม่ทราบว่ารวมกระเป๋าโหลดหรือไม่ ต่อเครื่องนาน 10 ถึง 23 ชั่วโมงในบางเที่ยว"
+      "note": "ราคาจากหน้าจอแอปที่คุณส่งมา ผมยังเช็กซ้ำเองไม่ได้ ไม่ทราบว่ารวมกระเป๋าโหลดหรือไม่ ต่อเครื่องนาน 10 ถึง 23 ชั่วโมงในบางเที่ยว",
+      "links": []
     },
     {
       "kind": "live",
       "title": "BKK ไป NRT 2 ถึง 9 พ.ค. 2027 (Google Flights ผู้ใหญ่ 3 คน)",
       "per_person_thb": 15682,
       "total_thb": 47046,
-      "note": "ราคาสดที่ยืนยันได้จาก Google Flights เมื่อ 21 ธ.ค. 2026 ยังไม่ยืนยันเรื่องกระเป๋าโหลด"
+      "note": "ราคาสดที่ยืนยันได้จาก Google Flights เมื่อ 21 ธ.ค. 2026 ยังไม่ยืนยันเรื่องกระเป๋าโหลด",
+      "links": []
     },
     {
       "kind": "cache",
       "title": "DMK ไป NRT 3 ถึง 10 มี.ค. 2027 สาย XJ บินตรง",
       "per_person_thb": 13010,
       "total_thb": 39030,
-      "note": "ราคาแคชจากตัวแทนขาย (Farera) ต่อ 1 ตั๋ว ยังไม่ได้เช็กสดและที่นั่งครบ 3 ที่"
+      "note": "ราคาแคชจากตัวแทนขาย (Farera) ต่อ 1 ตั๋ว ยังไม่ได้เช็กสดและที่นั่งครบ 3 ที่",
+      "links": [
+        "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDMtMDNqBRIDRE1LcgUSA05SVBoaEgoyMDI3LTAzLTEwagUSA05SVHIFEgNETUtAAUABQAFIAZgBAQ",
+        "https://www.aviasales.com/search/DMK0303NRT10031?t=XJ18040695001804098600000365DMKNRT18047079001804727400000445NRTDMK_77584915697bdddc7ebff29ff6d4cebc_31748&search_date=16122026&expected_price_uuid=01a27d02-4687-8030-657b-219352fc6939&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=x-uDR_JG2oAOu1J7pU4DfA&origin_airports=0,1&destination_airports=0,1&expected_price_source=share&expected_price_currency=thb&expected_price=13010"
+      ]
     },
     {
       "kind": "cache",
       "title": "BKK ไป NRT 3 ถึง 10 มี.ค. 2027 สาย NX แวะ 1 ครั้ง",
       "per_person_thb": 12724,
       "total_thb": 38172,
-      "note": "ราคาแคชจากตัวแทนขาย (Wingie) ต่อ 1 ตั๋ว ถูกสุดที่พบในแคชช่วง มี.ค. ถึง มิ.ย. 2027 ยังไม่ได้เช็กสด"
+      "note": "ราคาแคชจากตัวแทนขาย (Wingie) ต่อ 1 ตั๋ว ถูกสุดที่พบในแคชช่วง มี.ค. ถึง มิ.ย. 2027 ยังไม่ได้เช็กสด",
+      "links": [
+        "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDMtMDNqBRIDQktLcgUSA05SVBoaEgoyMDI3LTAzLTEwagUSA05SVHIFEgNCS0tAAUABQAFIAZgBAQ",
+        "https://www.aviasales.com/search/BKK0303NRT10031?t=NX18041043001804170600000985BKKMFMNRT18046926001804758000001210NRTMFMBKK_7baee549abc8de91e77a50b834d0243d_31051&search_date=16122026&expected_price_uuid=01a27d02-4687-8030-657b-219352fc6939&static_fare_key=TY%7CP1%7CH1%7CL1_1_32%7CCH0%7CR0%7CTBC1&itinerary_key=0M7lcCo32LJv5piAQm0JOA&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=thb&expected_price=12724"
+      ]
     }
   ]
 }

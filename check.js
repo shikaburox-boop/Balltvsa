@@ -25,6 +25,16 @@ function tfs(from, to) { // round trip, economy, N adults
   parts.push(vi(9, 1), vi(19, 1));
   return Buffer.concat(parts).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
+
+// ---------- booking links ----------
+function gfLink(from, to, dep, ret) {
+  const legs = [leg(dep, from, to)]; if (ret) legs.push(leg(ret, to, from));
+  const parts = legs.map(l => ld(3, l)); for (let i = 0; i < CFG.adults; i++) parts.push(vi(8, 1));
+  parts.push(vi(9, 1), vi(19, ret ? 1 : 2));
+  const t = Buffer.concat(parts).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `https://www.google.com/travel/flights?hl=th&curr=THB&tfs=${t}`;
+}
+const aviaLink = l => (l && l.startsWith('/search/') ? 'https://www.aviasales.com' + l : '');
 const BLOCK = /captcha|verify you are human|are you a robot|unusual traffic|access denied|press\s*&\s*hold|px-captcha|ยืนยันว่าคุณเป็นมนุษย์|ไม่ใช่หุ่นยนต์|ตรวจพบการเข้าชมที่ผิดปกติ|cf-challenge|just a moment/i;
 const OTHER_CCY = /\b(SGD|USD|EUR|JPY|MYR|HKD|CNY|GBP|AUD|KRW|TWD|INR)\b|S\$|US\$|€|¥/;
 const prices = (t) => [...t.matchAll(/(?:THB|฿)\s?([\d]{1,3}(?:,\d{3})+|\d{4,6})/g)].map(m => +m[1].replace(/,/g, ''));
@@ -172,7 +182,7 @@ async function travelpayouts() {
       const x = await tpGet(j.o, j.d, j.dep, j.ret);
       if (!x) { add('travelpayouts_cache', route, '', '', 'NO_DATA', `${j.type}: ไม่มีราคาในแคชของวันนี้`); continue; }
       const key = [j.type, x.price, x.airline, x.departure_at].join('|'); if (seen.has(key)) continue; seen.add(key);
-      const item = { checked_at: now, type: j.type, route, price_thb: x.price, airline: x.airline, gate: x.gate || '', transfers: x.transfers, departure_at: x.departure_at, return_at: x.return_at || '' };
+      const item = { checked_at: now, type: j.type, route, price_thb: x.price, airline: x.airline, gate: x.gate || '', transfers: x.transfers, departure_at: x.departure_at, return_at: x.return_at || '', google_url: gfLink(j.o, j.d, j.dep, j.ret), book_url: aviaLink(x.link) };
       cached.push(item);
       add('travelpayouts_cache', route, '', '', 'CACHED', `${j.type}: ${x.price} THB ต่อตั๋ว สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'} (แคช ไม่ใช่ราคาสด)`);
     } catch (e) { add('travelpayouts_cache', route, '', '', 'ERROR', `${j.type}: ${e.message}`); }
@@ -198,7 +208,7 @@ async function flexSearch() {
       const x = await r.json(); if (!x.success) throw new Error('API ไม่สำเร็จ');
       for (const t of x.data || []) {
         const days = Math.round((new Date(t.return_at) - new Date(t.departure_at)) / 864e5);
-        if (days >= FLEX.minDays && days <= FLEX.maxDays) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '' });
+        if (days >= FLEX.minDays && days <= FLEX.maxDays) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '', google_url: gfLink(t.origin_airport || j.o, t.destination_airport || j.d, t.departure_at.slice(0, 10), t.return_at.slice(0, 10)), book_url: aviaLink(t.link) });
       }
     } catch (e) { fails++; lastErr = e.message; }
   }

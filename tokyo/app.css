@@ -136,3 +136,5 @@ details ul { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); color: 
 
 .pick { display: grid; gap: var(--space-2xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .pick:first-child { border-top: 0; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); }
+.links a { color: var(--color-accent); text-underline-offset: 0.2em; }

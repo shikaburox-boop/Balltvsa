@@ -198,19 +198,25 @@ function renderPicks(p) {
     const row = el('div', 'pick');
     row.appendChild(el('b', null, x.title));
     const pr = el('div', 'foot'); pr.appendChild(el('span', 'sum', `THB ${fmt(x.per_person_thb)} ต่อคน`)); pr.appendChild(el('span', null, `รวม 3 คน ${fmt(x.total_thb)}`)); pr.appendChild(el('span', null, KIND[x.kind] || x.kind));
-    row.appendChild(pr); row.appendChild(el('small', null, x.note)); L.appendChild(row);
+    row.appendChild(pr); row.appendChild(el('small', null, x.note)); const lk = linkRow(x.links || []); if (lk) row.appendChild(lk); L.appendChild(row);
   });
 }
 function renderFlex(d) {
   const f = d.flex || [], W = $('flexWrap'); W.hidden = !f.length; if (!f.length) return;
   const L = clear($('flexList'));
-  f.forEach(x => { const row = el('div', 'pick'); row.appendChild(el('b', null, `${x.city} ${x.route} ${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`)); const ft = el('div', 'foot'); ft.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); ft.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง`)); ft.appendChild(el('span', null, `ผ่าน ${x.gate || 'ไม่ระบุ'}`)); row.appendChild(ft); L.appendChild(row); });
+  f.forEach(x => { const row = el('div', 'pick'); row.appendChild(el('b', null, `${x.city} ${x.route} ${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`)); const ft = el('div', 'foot'); ft.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); ft.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง`)); ft.appendChild(el('span', null, `ผ่าน ${x.gate || 'ไม่ระบุ'}`)); row.appendChild(ft); const lk = linkRow([x.google_url, x.book_url]); if (lk) row.appendChild(lk); L.appendChild(row); });
+}
+const OKHOST = { 'www.google.com': 'เปิดใน Google Flights', 'www.aviasales.com': 'ดูตั๋วนี้ที่ตัวแทนขาย' };
+function linkRow(urls) {
+  const w = el('div', 'links');
+  urls.forEach(u => { try { const x = new URL(u); if (x.protocol !== 'https:' || !OKHOST[x.hostname]) return; const a = el('a', null, OKHOST[x.hostname]); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; w.appendChild(a); } catch (e) {} });
+  return w.childNodes.length ? w : null;
 }
 const CT = { round_trip: 'ไป-กลับ', one_way_out: 'เที่ยวไป', one_way_back: 'เที่ยวกลับ' };
 function renderCache(d) {
   const c = d.cached || [], W = $('cacheWrap'); W.hidden = !c.length; if (!c.length) return;
   const L = clear($('cacheList'));
-  c.forEach(x => { const row = el('div', 'foot'); row.appendChild(el('span', 'src', `${CT[x.type] || x.type} ${x.route}`)); row.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); row.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'}`)); L.appendChild(row); });
+  c.forEach(x => { const box = el('div', 'pick'); const row = el('div', 'foot'); row.appendChild(el('span', 'src', `${CT[x.type] || x.type} ${x.route}`)); row.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); row.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'}`)); box.appendChild(row); const lk = linkRow([x.google_url, x.book_url]); if (lk) box.appendChild(lk); L.appendChild(box); });
 }
 
 function renderRun(d) {
