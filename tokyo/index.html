@@ -57,6 +57,13 @@
     <noscript><div class="state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
   </section>
 
+  <section class="card" id="picksWrap" aria-labelledby="picksTitle" hidden>
+    <h2 id="picksTitle">ที่ผู้ช่วยหาเจอ</h2>
+    <p id="picksSum"></p>
+    <div id="picksList"></div>
+    <p class="note" id="picksWhen"></p>
+  </section>
+
   <section class="card" id="cacheWrap" aria-labelledby="cacheTitle" hidden>
     <h2 id="cacheTitle">ราคาแคชจากตัวแทนขาย</h2>
     <p class="note">เป็นราคาเก็บไว้ ไม่ใช่ราคาสด และไม่ยืนยันที่นั่ง 3 ที่ ราคาต่อ 1 ตั๋ว ใช้เป็นแนวทางก่อนไปเช็กตอนจองจริง</p>
@@ -176,6 +183,18 @@ function renderPromo(d) {
   (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
 }
 
+const KIND = { live: 'ราคาสด ยืนยันแล้ว', cache: 'ราคาแคช ยังไม่ยืนยัน', user: 'จากคุณ ยังไม่ได้เช็กซ้ำ' };
+function renderPicks(p) {
+  if (!p || !(p.items || []).length) return;
+  $('picksWrap').hidden = false; $('picksSum').textContent = p.summary || ''; $('picksWhen').textContent = 'อัปเดต ' + when(p.updated);
+  const L = clear($('picksList'));
+  p.items.forEach(x => {
+    const row = el('div', 'pick');
+    row.appendChild(el('b', null, x.title));
+    const pr = el('div', 'foot'); pr.appendChild(el('span', 'sum', `THB ${fmt(x.per_person_thb)} ต่อคน`)); pr.appendChild(el('span', null, `รวม 3 คน ${fmt(x.total_thb)}`)); pr.appendChild(el('span', null, KIND[x.kind] || x.kind));
+    row.appendChild(pr); row.appendChild(el('small', null, x.note)); L.appendChild(row);
+  });
+}
 const CT = { round_trip: 'ไป-กลับ', one_way_out: 'เที่ยวไป', one_way_back: 'เที่ยวกลับ' };
 function renderCache(d) {
   const c = d.cached || [], W = $('cacheWrap'); W.hidden = !c.length; if (!c.length) return;
@@ -202,6 +221,7 @@ function load() {
   fetch('./prices.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(render)
+    .then(() => fetch('./picks.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(renderPicks).catch(() => {}))
     .catch(e => { clear($('fares')).appendChild(stateBox('โหลดราคาไม่สำเร็จ', `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`, true)); $('sortbar').hidden = true; })
     .finally(() => { btn.disabled = false; });
 }

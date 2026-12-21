@@ -133,3 +133,6 @@ details ul { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); color: 
   .leg .price small { display: inline; margin-left: auto; }
 }
 @media (min-width: 40.01rem) { .notice { margin-inline: 0; border-radius: var(--radius-chip); } }
+
+.pick { display: grid; gap: var(--space-2xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.pick:first-child { border-top: 0; }
