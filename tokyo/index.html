@@ -6,79 +6,70 @@
 <title>ราคาตั๋วกรุงเทพฯ โตเกียว ไป-กลับ</title>
 <meta name="description" content="ติดตามราคาตั๋วเครื่องบินไป-กลับกรุงเทพฯ โตเกียว ผู้ใหญ่ 3 คน อัปเดตวันละครั้ง">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f4f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&family=Noto+Sans+Thai:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
 
 <header class="bar">
   <div class="container">
-    <a class="brand" href="./" aria-label="ราคาตั๋วโตเกียว หน้าหลัก">ราคาตั๋วโตเกียว</a>
-    <div class="bar-right">
-      <span class="stamp" id="stamp" aria-live="polite"></span>
-      <button class="btn btn--primary" id="refresh" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-        โหลดใหม่
-      </button>
-    </div>
+    <h1 class="title">
+      <span>กรุงเทพฯ (BKK)</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5 3 9.5 7.5 14v-3.2H21V8.2H7.5V5zm9 5L21 14.5 16.5 19v-3.2H3v-2.6h13.5V10z"/></svg>
+      <span>โตเกียว</span>
+    </h1>
+    <button class="icon-btn" id="refresh" type="button" aria-label="โหลดราคาใหม่">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    </button>
   </div>
 </header>
 
 <main class="container">
-  <section class="panel" aria-labelledby="routeTitle">
-    <h1 class="visually-hidden" id="routeTitle">เส้นทางกรุงเทพฯ ไป โตเกียว ไป-กลับ</h1>
-    <div class="route">
-      <div class="stop"><span class="code">BKK</span><span class="city">กรุงเทพฯ</span></div>
-      <div class="line" role="img" aria-label="เส้นทางบิน กรุงเทพฯ ไป โตเกียว">
-        <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-      </div>
-      <div class="stop stop--end"><span class="code">TYO</span><span class="city">โตเกียว</span></div>
+  <div class="step"><span class="n">1</span><h2>ราคาที่ยืนยันได้ล่าสุด</h2></div>
+
+  <section aria-label="วันเดินทางและเป้าราคา">
+    <div class="pills">
+      <div class="pill on"><small id="pDates">2 พ.ค. ถึง 9 พ.ค.</small><b id="pBest">THB -</b></div>
+      <div class="pill"><small>ผู้โดยสาร</small><b id="pPax">ผู้ใหญ่ 3 คน</b></div>
     </div>
-    <div class="trip" id="trip">
-      <div><small>ไป</small><b id="tDepart">2 พ.ค. 2570</b></div>
-      <div><small>กลับ</small><b id="tReturn">9 พ.ค. 2570</b></div>
-      <div><small>ผู้โดยสาร</small><b id="tPax">ผู้ใหญ่ 3 คน</b></div>
+    <div class="meter" id="meter" role="img" aria-label="ราคาเทียบเป้า"><i id="meterFill"></i></div>
+    <div class="meter-text"><span id="gapText">กำลังโหลด</span><span id="targetText"></span></div>
+  </section>
+  <div id="alert" hidden></div>
+
+  <div class="notice">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <span>ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บใดอ่านราคาไม่ได้รอบนี้ หน้านี้จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ และไม่เดาราคา</span>
+  </div>
+
+  <div class="sortbar" id="sortbar" hidden>
+    <span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>เรียงจากถูกไปแพง</span>
+    <div class="seg" role="group" aria-label="แสดงราคา">
+      <button type="button" id="vPerson" aria-pressed="true">ต่อคน</button>
+      <button type="button" id="vTotal" aria-pressed="false">รวมทุกคน</button>
     </div>
+  </div>
+
+  <section class="fares" id="fares" aria-live="polite">
+    <div class="skel" aria-label="กำลังโหลดราคา"><i></i><i></i><i></i></div>
+    <noscript><div class="state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
   </section>
 
-  <section id="plate" aria-live="polite">
-    <div class="panel"><div class="skel" aria-label="กำลังโหลดราคา"><i></i><i></i><i></i></div></div>
-    <noscript><div class="panel state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
+  <section class="card" id="trendWrap" aria-labelledby="trendTitle" hidden>
+    <h2 id="trendTitle">แนวโน้มราคาถูกสุดต่อคน</h2>
+    <div id="trend"></div>
   </section>
 
-  <section class="board" id="boardWrap" aria-labelledby="boardTitle" hidden>
-    <div class="panel-head">
-      <h2 id="boardTitle">ราคาล่าสุดแต่ละเส้นทาง</h2>
-      <div class="seg" role="group" aria-label="แสดงราคา">
-        <button type="button" id="vPerson" aria-pressed="true">ต่อคน</button>
-        <button type="button" id="vTotal" aria-pressed="false">รวมทุกคน</button>
-      </div>
-    </div>
-    <table>
-      <caption class="visually-hidden">ราคาที่ยืนยันได้ล่าสุดของแต่ละเส้นทาง เรียงจากถูกไปแพง</caption>
-      <thead><tr><th scope="col">เส้นทาง</th><th scope="col" class="r" id="thMain">ต่อคน (บาท)</th><th scope="col" class="r" id="thOther">รวมทุกคน (บาท)</th><th scope="col" class="r">อัปเดต</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
+  <section class="card promo" id="promoWrap" aria-labelledby="promoTitle" hidden>
+    <h2 id="promoTitle">โปรโมชันเพิ่มเติม</h2>
+    <div id="promo"></div>
   </section>
 
-  <section class="panel" id="trendWrap" aria-labelledby="trendTitle" hidden>
-    <div class="panel-head"><h2 id="trendTitle">แนวโน้มราคาถูกสุดต่อคน</h2></div>
-    <div class="trend" id="trend"></div>
+  <section class="card" id="runWrap" hidden>
+    <details><summary id="runSum">รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runList"></ul></details>
   </section>
-
-  <section class="panel" id="promoWrap" aria-labelledby="promoTitle" hidden>
-    <div class="panel-head"><h2 id="promoTitle">โปรโมชันเพิ่มเติม</h2></div>
-    <div class="promo" id="promo"></div>
-  </section>
-
-  <section class="panel" id="runWrap" hidden>
-    <details class="run"><summary id="runSum">รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runList"></ul></details>
-  </section>
-
-  <p class="note">ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บใดอ่านราคาไม่ได้รอบนี้ หน้านี้จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ และไม่เดาราคา</p>
 </main>
 
 <script>
@@ -86,10 +77,14 @@ const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString('th-TH');
 const when = s => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
 const dshort = s => new Date(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
-const dTH = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
+const dNoYear = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
 const SRC = { google_flights: 'Google Flights' };
+const AP = { BKK: ['BKK', 'สุวรรณภูมิ'], DMK: ['DMK', 'ดอนเมือง'], NRT: ['NRT', 'โตเกียว นาริตะ'], HND: ['HND', 'โตเกียว ฮาเนดะ'] };
+const NS = 'http://www.w3.org/2000/svg';
+const PLANE = 'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z';
+const plane = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', PLANE); s.appendChild(p); return s; };
 
 let DATA = null;
 let view = location.hash === '#total' ? 'total' : 'person';
@@ -99,7 +94,7 @@ function setView(v, push) {
   $('vPerson').setAttribute('aria-pressed', String(v === 'person'));
   $('vTotal').setAttribute('aria-pressed', String(v === 'total'));
   if (push) history.replaceState(null, '', v === 'total' ? '#total' : location.pathname + location.search);
-  if (DATA) renderRows(DATA);
+  if (DATA) renderFares(DATA);
 }
 $('vPerson').addEventListener('click', () => setView('person', true));
 $('vTotal').addEventListener('click', () => setView('total', true));
@@ -111,41 +106,46 @@ function verified(d) {
 }
 
 function stateBox(title, text, withRetry) {
-  const box = el('div', 'panel state'); box.appendChild(el('h2', null, title)); box.appendChild(el('p', null, text));
+  const box = el('div', 'state'); box.appendChild(el('h2', null, title)); box.appendChild(el('p', null, text));
   if (withRetry) { const b = el('button', 'btn', 'ลองอีกครั้ง'); b.type = 'button'; b.addEventListener('click', load); box.appendChild(b); }
   return box;
 }
 
-function renderPlate(d, list) {
-  const P = clear($('plate'));
+function renderHead(d, list) {
   const T = d.threshold_per_person_thb;
-  if (!list.length) { P.appendChild(stateBox('ยังไม่มีราคาที่ยืนยันได้', 'รอบเช็กถัดไปจะลองดึงราคาอีกครั้ง ราคาจะขึ้นที่นี่ทันทีที่อ่านได้จริง', false)); return; }
-  const b = list[0], plate = el('div', 'plate');
-  plate.appendChild(el('small', null, 'ถูกสุดที่ยืนยันได้'));
-  const fare = el('div', 'fare'); fare.appendChild(el('span', 'figure', fmt(b.per_person_thb))); fare.appendChild(el('span', 'unit', 'บาท ต่อคน')); plate.appendChild(fare);
-  plate.appendChild(el('div', 'plate-meta', `เส้นทาง ${b.route} รวม ${d.adults} คน ${fmt(b.total_thb)} บาท อัปเดต ${when(b.checked_at)}`));
-  const meter = el('div', 'meter'); meter.setAttribute('role', 'img'); meter.setAttribute('aria-label', `ราคาเทียบเป้า ${fmt(T)} บาทต่อคน`);
-  const fill = document.createElement('i'); fill.style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%'; meter.appendChild(fill); plate.appendChild(meter);
-  const gap = b.per_person_thb - T, mt = el('div', 'meter-text'); mt.appendChild(el('span', null, gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาทต่อคนถึงเป้า` : 'ต่ำกว่าเป้าแล้ว')); mt.appendChild(el('span', null, `เป้า ${fmt(T)}`)); plate.appendChild(mt);
+  $('pDates').textContent = `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)}`;
+  $('pPax').textContent = `ผู้ใหญ่ ${d.adults} คน`;
+  $('targetText').textContent = `เป้า ${fmt(T)} บาทต่อคน`;
+  const A = $('alert'); A.hidden = true; clear(A);
+  if (!list.length) { $('pBest').textContent = 'ยังไม่มีราคา'; $('meterFill').style.width = '0'; $('gapText').textContent = 'รอรอบเช็กถัดไป'; return; }
+  const b = list[0];
+  $('pBest').textContent = `THB ${fmt(b.per_person_thb)}`;
+  $('meterFill').style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%';
+  const gap = b.per_person_thb - T;
+  $('gapText').textContent = gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาทต่อคนถึงเป้า` : 'ต่ำกว่าเป้าแล้ว';
   const hit = list.filter(r => r.per_person_thb < T);
-  if (hit.length) plate.appendChild(el('div', 'alert', `พบราคาต่ำกว่า ${fmt(T)} บาทต่อคน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', ')));
-  P.appendChild(plate);
+  if (hit.length) { A.className = 'alert'; A.hidden = false; A.textContent = `พบราคาต่ำกว่า ${fmt(T)} บาทต่อคน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', '); }
 }
 
-function renderRows(d) {
-  const list = verified(d), R = clear($('rows')), W = $('boardWrap');
-  W.hidden = !list.length; if (!list.length) return;
-  const total = view === 'total';
-  $('thMain').textContent = total ? `รวม ${d.adults} คน (บาท)` : 'ต่อคน (บาท)';
-  $('thOther').textContent = total ? 'ต่อคน (บาท)' : `รวม ${d.adults} คน (บาท)`;
+function renderFares(d) {
+  const list = verified(d), F = clear($('fares')), total = view === 'total';
+  $('sortbar').hidden = !list.length;
+  if (!list.length) { F.appendChild(stateBox('ยังไม่มีราคาที่ยืนยันได้', 'รอบเช็กถัดไปจะลองดึงราคาอีกครั้ง ราคาจะขึ้นที่นี่ทันทีที่อ่านได้จริง', false)); return; }
   list.forEach((r, i) => {
-    const tr = document.createElement('tr');
-    const dest = el('td', 'dest', r.route); if (i === 0) dest.appendChild(el('span', 'tag', 'ถูกสุด'));
-    dest.appendChild(el('span', 'src', SRC[r.source] || r.source));
-    const main = el('td', 'r price', fmt(total ? r.total_thb : r.per_person_thb));
-    const other = el('td', 'r other', fmt(total ? r.per_person_thb : r.total_thb));
-    const w = el('td', 'r when', when(r.checked_at));
-    tr.append(dest, main, other, w); R.appendChild(tr);
+    const [from, to] = r.route.split('-'), a = AP[from] || [from, ''], b = AP[to] || [to, ''];
+    const card = el('article', 'fare' + (i === 0 ? ' top' : ''));
+    if (i === 0) card.appendChild(el('span', 'flag', 'ถูกสุด'));
+    const leg = el('div', 'leg');
+    const l = el('div', 'ap'); l.appendChild(el('b', null, a[0])); l.appendChild(el('small', null, a[1]));
+    const m = el('div', 'mid'); m.appendChild(plane());
+    const rr = el('div', 'ap'); rr.appendChild(el('b', null, b[0])); rr.appendChild(el('small', null, b[1]));
+    const p = el('div', 'price'); p.appendChild(el('span', 'ccy', 'THB')); p.appendChild(el('span', 'amt', fmt(total ? r.total_thb : r.per_person_thb))); p.appendChild(el('small', null, total ? `รวม ${d.adults} คน` : 'ต่อคน'));
+    leg.append(l, m, rr, p);
+    const foot = el('div', 'foot');
+    const src = el('span', 'src'); src.appendChild(plane()); src.appendChild(document.createTextNode(SRC[r.source] || r.source));
+    const sum = el('span', 'sum', total ? `ต่อคน ${fmt(r.per_person_thb)}` : `รวม ${d.adults} คน ${fmt(r.total_thb)}`);
+    foot.append(src, sum, el('span', null, 'อัปเดต ' + when(r.checked_at)));
+    card.append(leg, foot); F.appendChild(card);
   });
 }
 
@@ -154,7 +154,7 @@ function renderTrend(d) {
   const pts = Object.entries(by).sort(), W = $('trendWrap'); W.hidden = pts.length < 2; if (pts.length < 2) return;
   const T = d.threshold_per_person_thb, vals = pts.map(p => p[1]), lo = Math.min(...vals, T), hi = Math.max(...vals);
   const w = 600, h = 80, pad = 6, x = i => pad + i * (w - 2 * pad) / (pts.length - 1), y = v => h - pad - (v - lo) / ((hi - lo) || 1) * (h - 2 * pad);
-  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'กราฟราคาถูกสุดต่อคนรายวัน เส้นประคือเป้าหมาย');
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'กราฟราคาถูกสุดต่อคนรายวัน เส้นประคือเป้าหมาย');
   const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map((p, i) => `${x(i)},${y(p[1])}`).join(' ')); svg.appendChild(pl);
   if (T >= lo && T <= hi) { const t = document.createElementNS(NS, 'line'); t.setAttribute('x1', 0); t.setAttribute('x2', w); t.setAttribute('y1', y(T)); t.setAttribute('y2', y(T)); svg.appendChild(t); }
   const box = clear($('trend')); box.appendChild(svg);
@@ -179,19 +179,17 @@ function renderRun(d) {
 
 function render(d) {
   DATA = d;
-  $('tDepart').textContent = dTH(d.depart); $('tReturn').textContent = dTH(d.return); $('tPax').textContent = `ผู้ใหญ่ ${d.adults} คน`;
-  $('stamp').textContent = 'อัปเดต ' + when(d.updated);
   const list = verified(d);
-  renderPlate(d, list); renderRows(d); renderTrend(d); renderPromo(d); renderRun(d);
+  renderHead(d, list); renderFares(d); renderTrend(d); renderPromo(d); renderRun(d);
 }
 
 function load() {
   const btn = $('refresh'); btn.disabled = true;
-  const P = clear($('plate')); const sk = el('div', 'panel'); const s = el('div', 'skel'); s.setAttribute('aria-label', 'กำลังโหลดราคา'); s.append(document.createElement('i'), document.createElement('i'), document.createElement('i')); sk.appendChild(s); P.appendChild(sk);
+  const F = clear($('fares')); const s = el('div', 'skel'); s.setAttribute('aria-label', 'กำลังโหลดราคา'); s.append(document.createElement('i'), document.createElement('i'), document.createElement('i')); F.appendChild(s);
   fetch('./prices.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(render)
-    .catch(e => { const Q = clear($('plate')); Q.appendChild(stateBox('โหลดราคาไม่สำเร็จ', `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`, true)); $('boardWrap').hidden = true; })
+    .catch(e => { clear($('fares')).appendChild(stateBox('โหลดราคาไม่สำเร็จ', `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`, true)); $('sortbar').hidden = true; })
     .finally(() => { btn.disabled = false; });
 }
 $('refresh').addEventListener('click', load);
