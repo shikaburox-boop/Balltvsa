@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-21T08:42:43.045Z",
+  "updated": "2026-12-21T21:31:17.271Z",
   "threshold_per_person_thb": 8000,
   "adults": 3,
   "depart": "2027-05-02",
   "return": "2027-05-09",
   "cached": [
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "type": "one_way_out",
       "route": "BKK-TYO",
       "price_thb": 8010,
@@ -14,40 +14,14 @@
       "gate": "Kiwi.com",
       "transfers": 1,
       "departure_at": "2027-05-02T20:05:00+07:00",
-      "return_at": ""
+      "return_at": "",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDUtMDJqBRIDQktLcgUSA1RZT0ABQAFAAUgBmAEC",
+      "book_url": "https://www.aviasales.com/search/BKK0205TYO1?t=5J18092883001809347100000860DMKMNLNRT_33e30dfd412a019ee956580b764a6be4_19736&search_date=16122026&expected_price_uuid=01a27fe0-077c-8030-213b-b4b37915e3c7&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=_UDRwvbDPvkZ-D8DdTy0qQ&expected_price_source=share&expected_price_currency=thb&expected_price=8010"
     }
   ],
   "flex": [
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
-      "price_thb": 10259,
-      "origin": "BKK",
-      "dest_city": "OSA",
-      "city": "โอซาก้า",
-      "route": "BKK-KIX",
-      "depart": "2027-07-01",
-      "return": "2027-07-04",
-      "days": 4,
-      "airline": "MM",
-      "transfers": 0,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T08:42:43.045Z",
-      "price_thb": 10672,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "DMK-OKA",
-      "depart": "2027-07-01",
-      "return": "2027-07-04",
-      "days": 3,
-      "airline": "FD",
-      "transfers": 0,
-      "gate": "Clickavia"
-    },
-    {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 10887,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -58,10 +32,28 @@
       "days": 4,
       "airline": "MM",
       "transfers": 0,
-      "gate": "Trip.com"
+      "gate": "Trip.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDktMDFqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA5LTA0agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0109OSA04091?t=MM18197583001819787400000365BKKKIX18200844001820099400000370KIXBKK_b4709e00d541135ad624a7caf8f909ba_26695&search_date=15122026&expected_price_uuid=01a278dc-289c-8030-65f5-6e7a0c56b687&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=3tVcHLoowNwW93UfYNltbQ&expected_price_source=share&expected_price_currency=thb&expected_price=10887"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
+      "price_thb": 11154,
+      "origin": "BKK",
+      "dest_city": "FUK",
+      "city": "ฟุกุโอกะ",
+      "route": "DMK-FUK",
+      "depart": "2027-02-03",
+      "return": "2027-02-07",
+      "days": 4,
+      "airline": "FD",
+      "transfers": 0,
+      "gate": "Kiwi.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDItMDNqBRIDRE1LcgUSA0ZVSxoaEgoyMDI3LTAyLTA3agUSA0ZVS3IFEgNETUtAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0302FUK07021?t=FD18016194001801644900000305DMKFUK18019944001802008800000360FUKDMK_c8b1056e0cee027c719127c9121b54c1_26992&search_date=21122026&expected_price_uuid=01a29a1f-21ec-8030-2056-2ea07f2fc9b4&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=os8XDJasIJMvMz7a8ZlIWA&expected_price_source=share&expected_price_currency=thb&expected_price=11154"
+    },
+    {
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11235,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -72,10 +64,12 @@
       "days": 4,
       "airline": "MM",
       "transfers": 0,
-      "gate": "City.Travel"
+      "gate": "City.Travel",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDYtMDFqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA2LTA0agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0106OSA04061?t=MM18118095001811838600000365BKKKIX18121347001812150600000385KIXBKK_5568c248b93430aab752e58c226172a6_27571&search_date=17122026&expected_price_uuid=01a28363-3b32-8030-61f2-0cb22e2c8ff7&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=oJgn5CMSmLoFeg42yVv4pQ&expected_price_source=share&expected_price_currency=thb&expected_price=11235"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11287,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -86,24 +80,12 @@
       "days": 6,
       "airline": "MM",
       "transfers": 0,
-      "gate": "Farera"
+      "gate": "Farera",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDgtMTBqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA4LTE1agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK1008OSA15081?t=MM18178575001817886600000365BKKKIX18183564001818371400000370KIXBKK_8719139ae1f4a691bb1c82a35100b097_27648&search_date=17122026&expected_price_uuid=01a2841f-4573-8040-6834-e1aabbc4ed4f&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=XKSgJoGNlVZ7PeKKLsNyCw&expected_price_source=share&expected_price_currency=thb&expected_price=11287"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
-      "price_thb": 11657,
-      "origin": "BKK",
-      "dest_city": "OKA",
-      "city": "โอกินาว่า",
-      "route": "DMK-OKA",
-      "depart": "2027-10-17",
-      "return": "2027-10-20",
-      "days": 3,
-      "airline": "FD",
-      "transfers": 0,
-      "gate": "Trip.com"
-    },
-    {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11714,
       "origin": "BKK",
       "dest_city": "OKA",
@@ -114,10 +96,28 @@
       "days": 4,
       "airline": "HX",
       "transfers": 1,
-      "gate": "Trip.com"
+      "gate": "Trip.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDYtMDFqBRIDQktLcgUSA09LQRoaEgoyMDI3LTA2LTA0agUSA09LQXIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0106OKA04061?t=HX18118152001811852700000505BKKHKGOKA18121254001812159900000695OKAHKGBKK_837ed00ca1bea0b14e55a3d161bbec91_28510&search_date=19122026&expected_price_uuid=01a28dd9-72c8-8031-6f61-e59fb75643ac&static_fare_key=TY%7CP0%7CH1%7CL1_1_23%7CCH0%7CR0%7CTBC1&itinerary_key=y768t-90gU9d1GuLZ4HeAA&expected_price_source=share&expected_price_currency=thb&expected_price=11714"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
+      "price_thb": 11720,
+      "origin": "BKK",
+      "dest_city": "OKA",
+      "city": "โอกินาว่า",
+      "route": "BKK-OKA",
+      "depart": "2027-02-01",
+      "return": "2027-02-04",
+      "days": 3,
+      "airline": "UO",
+      "transfers": 1,
+      "gate": "Tickets",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDItMDFqBRIDQktLcgUSA09LQRoaEgoyMDI3LTAyLTA0agUSA09LQXIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0102OKA04021?t=TR18014421001801479600000505BKKHKGOKA18017325001801768500000720OKASINBKK_2c38afebb53e0cd34bb8468d63eb9fcc_28525&search_date=19122026&expected_price_uuid=01a28ff4-7628-8030-2178-b9131f5105dd&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=szehVzEHeELC4Kb2NMf9_A&expected_price_source=share&expected_price_currency=thb&expected_price=11720"
+    },
+    {
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11842,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -128,10 +128,12 @@
       "days": 4,
       "airline": "XJ",
       "transfers": 0,
-      "gate": "Kupi.com"
+      "gate": "Kupi.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMTAtMDFqBRIDRE1LcgUSA0tJWBoaEgoyMDI3LTEwLTA0agUSA0tJWHIFEgNETUtAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0110OSA04101?t=MM18223533001822381800000355DMKKIX18226755001822691400000385KIXBKK_3fadbf7769a7a3d4584418da3888328e_29039&search_date=15122026&expected_price_uuid=01a27906-9094-8031-2c18-cc5cc7b4bae7&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=MXmeGOV0SFULTdVrEUoiCg&expected_price_source=share&expected_price_currency=thb&expected_price=11842"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11856,
       "origin": "BKK",
       "dest_city": "OKA",
@@ -142,10 +144,12 @@
       "days": 3,
       "airline": "FD",
       "transfers": 0,
-      "gate": "City.Travel"
+      "gate": "City.Travel",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDQtMDFqBRIDRE1LcgUSA09LQRoaEgoyMDI3LTA0LTA0agUSA09LQXIFEgNETUtAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0104OKA04041?t=FD18065679001806591900000280DMKOKA18068547001806863700000270OKADMK_6eccc5f548139356cfbb74063e7876ab_28857&search_date=19122026&expected_price_uuid=01a28e00-6671-8030-2f92-21b3293ff820&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH1%7CR0%7CTBC0&itinerary_key=RaUN5cjyZMbXcxhKL8vr-A&expected_price_source=share&expected_price_currency=thb&expected_price=11856"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 11940,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -156,10 +160,12 @@
       "days": 4,
       "airline": "MM",
       "transfers": 0,
-      "gate": "Trip.com"
+      "gate": "Trip.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDgtMDFqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA4LTA0agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0108OSA04081?t=MM18170799001817109000000365BKKKIX18173952001817429100000685KIXTNABKK_4d7835323b9f8d858e1bd816bc06504d_29277&search_date=15122026&expected_price_uuid=01a278d3-a762-8030-a781-e564903a78c1&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=awjRcEiquiQegxvV2Hl_lg&expected_price_source=share&expected_price_currency=thb&expected_price=11940"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 12016,
       "origin": "BKK",
       "dest_city": "OSA",
@@ -170,10 +176,12 @@
       "days": 5,
       "airline": "SC",
       "transfers": 1,
-      "gate": "Farera"
+      "gate": "Farera",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDgtMTFqBRIDQktLcgUSA0tJWBoaEgoyMDI3LTA4LTE1agUSA0tJWHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK1108OSA15081?t=MM18179526001818069900001835BKKTAOKIX18183564001818371400000370KIXBKK_c5f6e02b36c275a7e12222175a64c003_29434&search_date=17122026&expected_price_uuid=01a28420-4f28-8040-a55e-19837a2c1f11&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=2efgNyLm_ZCnSsofE3YH6A&expected_price_source=share&expected_price_currency=thb&expected_price=12016"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "price_thb": 12068,
       "origin": "BKK",
       "dest_city": "TYO",
@@ -184,36 +192,54 @@
       "days": 4,
       "airline": "VJ",
       "transfers": 1,
-      "gate": "Mytrip.com"
+      "gate": "Mytrip.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMTAtMjFqBRIDQktLcgUSA0hORBoaEgoyMDI3LTEwLTI1agUSA0hORHIFEgNCS0tAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK2110TYO25101?t=VJ18241182001824166800000690BKKSGNHND18244296001824468300000765HNDSGNBKK_5a3fd9a7fed53f73dbe769521f50ba24_29388&search_date=18122026&expected_price_uuid=01a287e1-26a5-8030-a7d0-25fd3b1b80f3&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=ZsmP477aSSFx1YoESm2k1g&expected_price_source=share&expected_price_currency=thb&expected_price=12068"
+    },
+    {
+      "checked_at": "2026-12-21T21:31:17.271Z",
+      "price_thb": 12103,
+      "origin": "BKK",
+      "dest_city": "OKA",
+      "city": "โอกินาว่า",
+      "route": "DMK-OKA",
+      "depart": "2027-03-08",
+      "return": "2027-03-13",
+      "days": 6,
+      "airline": "SL",
+      "transfers": 0,
+      "gate": "Trip.com",
+      "google_url": "https://www.google.com/travel/flights?hl=th&curr=THB&tfs=GhoSCjIwMjctMDMtMDhqBRIDRE1LcgUSA09LQRoaEgoyMDI3LTAzLTEzagUSA09LQXIFEgNETUtAAUABQAFIAZgBAQ",
+      "book_url": "https://www.aviasales.com/search/BKK0803OKA13031?t=SL18044748001804504500000375DMKOKA18049662001804982700000395OKADMK_3a3cc17bc72a533dbe6721798b96b375_29637&search_date=17122026&expected_price_uuid=01a284e4-7c88-8030-6772-5d7604028f05&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Cyz10d4cg7wbJh5GL6syFg&expected_price_source=share&expected_price_currency=thb&expected_price=12103"
     }
   ],
   "promo": {
-    "checked_at": "2026-12-21T08:42:43.045Z",
+    "checked_at": "2026-12-21T21:31:17.271Z",
     "url": "https://www.facebook.com/share/151dMkCKJ7f/",
     "status": "READABLE",
     "note": "อ่านข้อความสาธารณะได้",
-    "final_url": "https://www.facebook.com/tidprotiew?rdid=fuSYBW9WyD1wuMm3&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
-    "text": "ติดโปรเที่ยว\n47 นาที, 47 นาทีที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 15:00 น.\n47 นาที\n \n·\nถูกลงเยอะมาก! \n\nEmirates บินตรงฟูลเซอร์วิส\n\n กรุงเทพ - ฮ่องกง \n\nไป - กลับ เริ่ม 5,872 บาท\n ฟ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n45\n3\n8\nถูกใจ\nแสดงความคิดเห็น",
+    "final_url": "https://www.facebook.com/tidprotiew?rdid=OzWQNOj9qOtYEqAh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
+    "text": "ติดโปรเที่ยว\n11 ชั่วโมง, 11 ชั่วโมงที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 17:00 น.\n11 ชั่วโมง\n \n·\nจองเลยตอนนี้! \n\nKorean Air โปรเที่ยวปีหน้า\n\n กรุงเทพ - อเมริกา \n\nไป - กลับ เริ่ม 27,071 บาท\nลอสแ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n16\n4\nถูกใจ\nแสดงความคิดเห็น",
     "links": [],
     "prices": [
-      "5,872 บาท"
+      "27,071 บาท"
     ],
     "last_readable": {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "url": "https://www.facebook.com/share/151dMkCKJ7f/",
       "status": "READABLE",
       "note": "อ่านข้อความสาธารณะได้",
-      "final_url": "https://www.facebook.com/tidprotiew?rdid=fuSYBW9WyD1wuMm3&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
-      "text": "ติดโปรเที่ยว\n47 นาที, 47 นาทีที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 15:00 น.\n47 นาที\n \n·\nถูกลงเยอะมาก! \n\nEmirates บินตรงฟูลเซอร์วิส\n\n กรุงเทพ - ฮ่องกง \n\nไป - กลับ เริ่ม 5,872 บาท\n ฟ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n45\n3\n8\nถูกใจ\nแสดงความคิดเห็น",
+      "final_url": "https://www.facebook.com/tidprotiew?rdid=OzWQNOj9qOtYEqAh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F151dMkCKJ7f%2F",
+      "text": "ติดโปรเที่ยว\n11 ชั่วโมง, 11 ชั่วโมงที่แล้ว, ดูโพสต์\nวันจันทร์ที่ 21 ธันวาคม 2026 เวลา 17:00 น.\n11 ชั่วโมง\n \n·\nจองเลยตอนนี้! \n\nKorean Air โปรเที่ยวปีหน้า\n\n กรุงเทพ - อเมริกา \n\nไป - กลับ เริ่ม 27,071 บาท\nลอสแ... ดูเพิ่มเติม\nความรู้สึกทั้งหมด\n16\n4\nถูกใจ\nแสดงความคิดเห็น",
       "links": [],
       "prices": [
-        "5,872 บาท"
+        "27,071 บาท"
       ]
     }
   },
   "latest": [
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "google_flights",
       "route": "BKK-NRT",
       "per_person_thb": null,
@@ -222,7 +248,7 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "google_flights",
       "route": "BKK-HND",
       "per_person_thb": null,
@@ -231,7 +257,7 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "google_flights",
       "route": "DMK-NRT",
       "per_person_thb": null,
@@ -240,7 +266,7 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "google_flights",
       "route": "DMK-HND",
       "per_person_thb": null,
@@ -249,7 +275,7 @@
       "note": "ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ 4"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "trip.com",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -258,7 +284,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "skyscanner",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -267,7 +293,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "trip.com",
       "route": "DMK-TYO",
       "per_person_thb": null,
@@ -276,7 +302,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "skyscanner",
       "route": "DMK-TYO",
       "per_person_thb": null,
@@ -285,7 +311,7 @@
       "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_cache",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -294,7 +320,7 @@
       "note": "round_trip: ไม่มีราคาในแคชของวันนี้"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_cache",
       "route": "BKK-TYO",
       "per_person_thb": null,
@@ -303,7 +329,7 @@
       "note": "one_way_out: 8010 THB ต่อตั๋ว สาย Z2 แวะ 1 ครั้ง ผ่าน Kiwi.com (แคช ไม่ใช่ราคาสด)"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_cache",
       "route": "TYO-BKK",
       "per_person_thb": null,
@@ -312,7 +338,7 @@
       "note": "one_way_back: ไม่มีราคาในแคชของวันนี้"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_cache",
       "route": "DMK-TYO",
       "per_person_thb": null,
@@ -321,7 +347,7 @@
       "note": "round_trip: ไม่มีราคาในแคชของวันนี้"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_cache",
       "route": "TYO-DMK",
       "per_person_thb": null,
@@ -330,13 +356,13 @@
       "note": "one_way_back: ไม่มีราคาในแคชของวันนี้"
     },
     {
-      "checked_at": "2026-12-21T08:42:43.045Z",
+      "checked_at": "2026-12-21T21:31:17.271Z",
       "source": "travelpayouts_flex",
       "route": "BKK-KIX",
       "per_person_thb": null,
       "total_thb": null,
       "status": "CACHED",
-      "note": "ถูกสุดทุกเดือน 10259 THB ต่อตั๋ว โอซาก้า 2027-07-01 ถึง 2027-07-04 สาย MM (แคช ไม่ใช่ราคาสด; ค้นพลาด 0/132)"
+      "note": "ถูกสุดทุกเดือน 10887 THB ต่อตั๋ว โอซาก้า 2027-09-01 ถึง 2027-09-04 สาย MM (แคช ไม่ใช่ราคาสด; ค้นพลาด 0/132)"
     }
   ],
   "history": [
