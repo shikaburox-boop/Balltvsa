@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตั๋วไป-กลับโตเกียว · ติดตามราคา</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --acc:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161412; --fg:#f5f5f4; --muted:#a8a29e; --line:#33302d; --card:#1f1c1a; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --acc:#60a5fa; } }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,"Noto Sans Thai",sans-serif; background:var(--bg); color:var(--fg) }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 48px }
+  h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 8px }
+  .sub { color:var(--muted); margin:0 0 16px }
+  .banner { padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); margin:12px 0 }
+  .banner.hit { border-color:var(--ok); } .banner.hit strong { color:var(--ok) }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px }
+  .card .k { color:var(--muted); font-size:13px } .card .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top }
+  th { color:var(--muted); font-weight:500 } td.n { text-align:right; font-variant-numeric:tabular-nums }
+  .OK { color:var(--ok) } .BLOCKED,.ERROR { color:var(--bad) } .UNVERIFIED { color:var(--warn) }
+  .scroll { overflow-x:auto } small { color:var(--muted) }
+</style>
+</head>
+<body>
+<main>
+  <h1>ตั๋วไป-กลับโตเกียว (NRT/HND)</h1>
+  <p class="sub" id="meta">กำลังโหลด…</p>
+  <div id="banner"></div>
+  <div class="cards" id="cards"></div>
+  <h2>ราคาล่าสุดที่ยืนยันแล้ว (สถานะ OK) ของแต่ละเส้นทาง</h2>
+  <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>อัปเดตเมื่อ</th></tr></thead><tbody id="lastok"></tbody></table></div>
+  <p><small>ถ้ารอบล่าสุดของเส้นทางไหนติด CAPTCHA/บล็อก จะยังแสดงราคา OK ครั้งล่าสุดพร้อมวันที่ ไม่มีการเดาราคาใหม่</small></p>
+  <h2>ผลการเช็กรอบล่าสุด</h2>
+  <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody id="latest"></tbody></table></div>
+  <h2>ประวัติราคาที่ยืนยันแล้ว</h2>
+  <div class="scroll"><table><thead><tr><th>เวลาเช็ก</th><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน</th><th class="n">รวม</th></tr></thead><tbody id="hist"></tbody></table></div>
+  <p><small>ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บติด CAPTCHA/บล็อกจะแสดงสถานะ BLOCKED/ERROR และไม่มีการเดาราคา</small></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '–' : Number(n).toLocaleString('th-TH');
+const td = (txt, cls) => { const e = document.createElement('td'); e.textContent = txt; if (cls) e.className = cls; return e; };
+const row = cells => { const tr = document.createElement('tr'); cells.forEach(c => tr.appendChild(c)); return tr; };
+const when = s => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
+
+fetch('./prices.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+  $('meta').textContent = `ไป ${d.depart} · กลับ ${d.return} · ผู้ใหญ่ ${d.adults} คน · อัปเดตล่าสุด ${when(d.updated)}`;
+  const ok = d.latest.filter(r => r.status === 'OK');
+  const hits = ok.filter(r => r.per_person_thb < d.threshold_per_person_thb);
+  const b = $('banner'); const box = document.createElement('div'); box.className = 'banner' + (hits.length ? ' hit' : '');
+  if (hits.length) { const s = document.createElement('strong'); s.textContent = 'พบราคาต่ำกว่า ' + fmt(d.threshold_per_person_thb) + ' บาท/คน: '; box.appendChild(s); box.appendChild(document.createTextNode(hits.map(h => `${h.source} ${h.route} ${fmt(h.per_person_thb)}`).join(', '))); }
+  else box.textContent = `ยังไม่พบราคาต่ำกว่า ${fmt(d.threshold_per_person_thb)} บาท/คน` + (ok.length ? '' : ' (รอบล่าสุดไม่มีราคาที่ยืนยันได้)');
+  b.appendChild(box);
+  const cards = $('cards');
+  const card = (k, v) => { const c = document.createElement('div'); c.className = 'card'; const a = document.createElement('div'); a.className = 'k'; a.textContent = k; const z = document.createElement('div'); z.className = 'v'; z.textContent = v; c.append(a, z); cards.appendChild(c); };
+  if (ok.length) { const m = ok.reduce((a, c) => c.per_person_thb < a.per_person_thb ? c : a); card('ถูกสุดรอบล่าสุด (ต่อคน)', fmt(m.per_person_thb) + ' ฿'); card('เส้นทาง / เว็บ', m.route + ' · ' + m.source); card('รวม ' + d.adults + ' คน', fmt(m.total_thb) + ' ฿'); }
+  const lastOk = {}; d.history.forEach(r => { lastOk[r.source + '|' + r.route] = r; });
+  const K = $('lastok'); const lo = Object.values(lastOk).sort((a, b) => a.per_person_thb - b.per_person_thb);
+  if (!lo.length) { const tr = document.createElement('tr'); const c = td('ยังไม่มีราคาที่ยืนยันได้'); c.colSpan = 5; tr.appendChild(c); K.appendChild(tr); }
+  lo.forEach(r => K.appendChild(row([td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n'), td(when(r.checked_at))])));
+  const L = $('latest'); d.latest.forEach(r => L.appendChild(row([td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n'), td(r.status, r.status), td(r.note || '')])));
+  const H = $('hist'); d.history.slice().reverse().slice(0, 200).forEach(r => H.appendChild(row([td(when(r.checked_at)), td(r.source), td(r.route), td(fmt(r.per_person_thb), 'n'), td(fmt(r.total_thb), 'n')])));
+}).catch(e => { $('meta').textContent = 'โหลด prices.json ไม่สำเร็จ: ' + e.message + ' (ยังไม่เคยรันสคริปต์ หรือเปิดไฟล์ผ่าน file://)'; });
+</script>
+</body>
+</html>

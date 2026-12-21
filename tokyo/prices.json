@@ -1,0 +1,104 @@
+{
+  "updated": "2026-12-21T05:06:11.461Z",
+  "threshold_per_person_thb": 8000,
+  "adults": 3,
+  "depart": "2027-05-02",
+  "return": "2027-05-09",
+  "latest": [
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "BKK-NRT",
+      "per_person_thb": 15682,
+      "total_thb": 47046,
+      "status": "OK",
+      "note": "ราคาที่แสดงเป็นราคารวมผู้ใหญ่ 3 คน รวมภาษี; ค่ากระเป๋าโหลดไม่ยืนยัน (Google ระบุว่าอาจมีเพิ่ม)"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "BKK-HND",
+      "per_person_thb": 16456,
+      "total_thb": 49368,
+      "status": "OK",
+      "note": "ราคาที่แสดงเป็นราคารวมผู้ใหญ่ 3 คน รวมภาษี; ค่ากระเป๋าโหลดไม่ยืนยัน (Google ระบุว่าอาจมีเพิ่ม)"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "DMK-NRT",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "BLOCKED",
+      "note": "CAPTCHA/bot block: https://www.google.com/sorry/index?continue=https://www.google.com/sgsync%3Furl%"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "DMK-HND",
+      "per_person_thb": 26790,
+      "total_thb": 80370,
+      "status": "OK",
+      "note": "ราคาที่แสดงเป็นราคารวมผู้ใหญ่ 3 คน รวมภาษี; ค่ากระเป๋าโหลดไม่ยืนยัน (Google ระบุว่าอาจมีเพิ่ม)"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "trip.com",
+      "route": "BKK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "skyscanner",
+      "route": "BKK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "trip.com",
+      "route": "DMK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "skyscanner",
+      "route": "DMK-TYO",
+      "per_person_thb": null,
+      "total_thb": null,
+      "status": "ERROR",
+      "note": "ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม"
+    }
+  ],
+  "history": [
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "BKK-NRT",
+      "per_person_thb": 15682,
+      "total_thb": 47046
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "BKK-HND",
+      "per_person_thb": 16456,
+      "total_thb": 49368
+    },
+    {
+      "checked_at": "2026-12-21T05:06:11.461Z",
+      "source": "google_flights",
+      "route": "DMK-HND",
+      "per_person_thb": 26790,
+      "total_thb": 80370
+    }
+  ]
+}
