@@ -144,10 +144,13 @@ async function facebook(browser) {
 // Cached prices from sales partners, NOT live and NOT seat-checked. Kept apart from verified (OK) prices.
 const TP_BASE = 'https://api.travelpayouts.com/aviasales/v3/prices_for_dates';
 const cached = [];
+const TP_TOKEN = process.env.TRAVELPAYOUTS_TOKEN || '';
+const TP_TOKEN_BAD = TP_TOKEN !== '' && !/^[\x21-\x7E]+$/.test(TP_TOKEN);
+const tpHeaders = () => (TP_TOKEN && !TP_TOKEN_BAD ? { 'X-Access-Token': TP_TOKEN } : {});
 async function tpGet(origin, dest, dep, ret) {
   const q = new URLSearchParams({ origin, destination: dest, departure_at: dep, currency: 'thb', sorting: 'price', limit: '1', one_way: ret ? 'false' : 'true' });
   if (ret) q.set('return_at', ret);
-  const headers = process.env.TRAVELPAYOUTS_TOKEN ? { 'X-Access-Token': process.env.TRAVELPAYOUTS_TOKEN } : {};
+  const headers = tpHeaders();
   const res = await fetch(`${TP_BASE}?${q}`, { headers, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const j = await res.json();
@@ -155,6 +158,7 @@ async function tpGet(origin, dest, dep, ret) {
   return j.data && j.data[0];
 }
 async function travelpayouts() {
+  if (TP_TOKEN_BAD) { add('travelpayouts_cache', 'ALL', '', '', 'ERROR', 'ค่า TRAVELPAYOUTS_TOKEN ไม่ถูกต้อง (มีตัวอักษรที่ไม่ใช่ ASCII หรือช่องว่าง) ตั้ง Secret ใหม่ด้วย token ตัวจริง ข้ามแหล่งนี้'); return; }
   const jobs = [];
   for (const o of CFG.origins) {
     jobs.push({ type: 'round_trip', o, d: 'TYO', dep: CFG.depart, ret: CFG.ret });
@@ -180,11 +184,12 @@ const JP = { TYO: 'โตเกียว', OSA: 'โอซาก้า', FUK: '�
 const FLEX = { minDays: 3, maxDays: 14, monthsAhead: 11, keep: 12 };
 let flex = [];
 async function flexSearch() {
+  if (TP_TOKEN_BAD) return;
   const months = []; const d0 = new Date();
   for (let i = 1; i <= FLEX.monthsAhead; i++) { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + i, 1)); months.push(d.toISOString().slice(0, 7)); }
   const jobs = []; for (const o of CFG.origins) for (const d of Object.keys(JP)) for (const m of months) jobs.push({ o, d, m });
   const found = []; let fails = 0, lastErr = '';
-  const headers = process.env.TRAVELPAYOUTS_TOKEN ? { 'X-Access-Token': process.env.TRAVELPAYOUTS_TOKEN } : {};
+  const headers = tpHeaders();
   async function one(j) {
     const q = new URLSearchParams({ origin: j.o, destination: j.d, departure_at: j.m, return_at: j.m, currency: 'thb', sorting: 'price', limit: '20', one_way: 'false', unique: 'false' });
     try {
@@ -231,8 +236,8 @@ async function flexSearch() {
   const history = (prev.history || []).concat(ok.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson, total_thb: r.total }))).slice(-1000);
   fs.writeFileSync(CFG.json, JSON.stringify({
     updated: now, threshold_per_person_thb: CFG.threshold, adults: CFG.adults, depart: CFG.depart, return: CFG.ret,
-    cached,
-    flex,
+    cached: cached.length ? cached : (prev.cached || []),
+    flex: flex.length ? flex : (prev.flex || []),
     promo: { ...promo, last_readable: promo.status === 'READABLE' ? promo : (prev.promo && prev.promo.last_readable) || null },
     latest: rows.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson === '' ? null : r.perPerson, total_thb: r.total === '' ? null : r.total, status: r.status, note: r.note })),
     history,
