@@ -16,6 +16,8 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - name: Run price check
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: node check.js
       - name: Commit price log
         run: |

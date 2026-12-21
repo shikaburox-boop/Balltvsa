@@ -57,6 +57,12 @@
     <noscript><div class="state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
   </section>
 
+  <section class="card" id="cacheWrap" aria-labelledby="cacheTitle" hidden>
+    <h2 id="cacheTitle">ราคาแคชจากตัวแทนขาย</h2>
+    <p class="note">เป็นราคาเก็บไว้ ไม่ใช่ราคาสด และไม่ยืนยันที่นั่ง 3 ที่ ราคาต่อ 1 ตั๋ว ใช้เป็นแนวทางก่อนไปเช็กตอนจองจริง</p>
+    <div id="cacheList"></div>
+  </section>
+
   <section class="card" id="trendWrap" aria-labelledby="trendTitle" hidden>
     <h2 id="trendTitle">แนวโน้มราคาถูกสุดต่อคน</h2>
     <div id="trend"></div>
@@ -170,6 +176,13 @@ function renderPromo(d) {
   (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
 }
 
+const CT = { round_trip: 'ไป-กลับ', one_way_out: 'เที่ยวไป', one_way_back: 'เที่ยวกลับ' };
+function renderCache(d) {
+  const c = d.cached || [], W = $('cacheWrap'); W.hidden = !c.length; if (!c.length) return;
+  const L = clear($('cacheList'));
+  c.forEach(x => { const row = el('div', 'foot'); row.appendChild(el('span', 'src', `${CT[x.type] || x.type} ${x.route}`)); row.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); row.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'}`)); L.appendChild(row); });
+}
+
 function renderRun(d) {
   $('runWrap').hidden = false; $('runSum').textContent = `รายละเอียดการเช็กรอบล่าสุด ${when(d.updated)}`;
   const L = clear($('runList'));
@@ -180,7 +193,7 @@ function renderRun(d) {
 function render(d) {
   DATA = d;
   const list = verified(d);
-  renderHead(d, list); renderFares(d); renderTrend(d); renderPromo(d); renderRun(d);
+  renderHead(d, list); renderFares(d); renderCache(d); renderTrend(d); renderPromo(d); renderRun(d);
 }
 
 function load() {

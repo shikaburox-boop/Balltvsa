@@ -139,6 +139,42 @@ async function facebook(browser) {
   finally { await page.context().close().catch(() => {}); console.log(`[facebook] ${out.status}${out.note ? ' - ' + out.note : ''}`); }
 }
 
+
+// ---------- Travelpayouts cached fares (Aviasales data API) ----------
+// Cached prices from sales partners, NOT live and NOT seat-checked. Kept apart from verified (OK) prices.
+const TP_BASE = 'https://api.travelpayouts.com/aviasales/v3/prices_for_dates';
+const cached = [];
+async function tpGet(origin, dest, dep, ret) {
+  const q = new URLSearchParams({ origin, destination: dest, departure_at: dep, currency: 'thb', sorting: 'price', limit: '1', one_way: ret ? 'false' : 'true' });
+  if (ret) q.set('return_at', ret);
+  const headers = process.env.TRAVELPAYOUTS_TOKEN ? { 'X-Access-Token': process.env.TRAVELPAYOUTS_TOKEN } : {};
+  const res = await fetch(`${TP_BASE}?${q}`, { headers, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  if (!j.success) throw new Error('API ไม่สำเร็จ: ' + JSON.stringify(j).slice(0, 120));
+  return j.data && j.data[0];
+}
+async function travelpayouts() {
+  const jobs = [];
+  for (const o of CFG.origins) {
+    jobs.push({ type: 'round_trip', o, d: 'TYO', dep: CFG.depart, ret: CFG.ret });
+    jobs.push({ type: 'one_way_out', o, d: 'TYO', dep: CFG.depart });
+    jobs.push({ type: 'one_way_back', o: 'TYO', d: o, dep: CFG.ret });
+  }
+  const seen = new Set();
+  for (const j of jobs) {
+    const route = `${j.o}-${j.d}`;
+    try {
+      const x = await tpGet(j.o, j.d, j.dep, j.ret);
+      if (!x) { add('travelpayouts_cache', route, '', '', 'NO_DATA', `${j.type}: ไม่มีราคาในแคชของวันนี้`); continue; }
+      const key = [j.type, x.price, x.airline, x.departure_at].join('|'); if (seen.has(key)) continue; seen.add(key);
+      const item = { checked_at: now, type: j.type, route, price_thb: x.price, airline: x.airline, gate: x.gate || '', transfers: x.transfers, departure_at: x.departure_at, return_at: x.return_at || '' };
+      cached.push(item);
+      add('travelpayouts_cache', route, '', '', 'CACHED', `${j.type}: ${x.price} THB ต่อตั๋ว สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'} (แคช ไม่ใช่ราคาสด)`);
+    } catch (e) { add('travelpayouts_cache', route, '', '', 'ERROR', `${j.type}: ${e.message}`); }
+  }
+}
+
 // ---------- main ----------
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROMIUM, headless: true, args: ['--no-sandbox'] });
@@ -148,6 +184,7 @@ async function facebook(browser) {
     await ota(browser, 'skyscanner', f, 'TYO', skyUrl(f, 'TYO'));
   }
   const promo = await facebook(browser);
+  await travelpayouts();
   await browser.close();
 
   fs.mkdirSync(CFG.dir, { recursive: true });
@@ -163,6 +200,7 @@ async function facebook(browser) {
   const history = (prev.history || []).concat(ok.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson, total_thb: r.total }))).slice(-1000);
   fs.writeFileSync(CFG.json, JSON.stringify({
     updated: now, threshold_per_person_thb: CFG.threshold, adults: CFG.adults, depart: CFG.depart, return: CFG.ret,
+    cached,
     promo: { ...promo, last_readable: promo.status === 'READABLE' ? promo : (prev.promo && prev.promo.last_readable) || null },
     latest: rows.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson === '' ? null : r.perPerson, total_thb: r.total === '' ? null : r.total, status: r.status, note: r.note })),
     history,
