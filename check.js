@@ -92,6 +92,53 @@ async function ota(browser, source, from, to, url) {
 const tripUrl = (f, t) => `https://th.trip.com/flights/showfare?dcity=${f.toLowerCase()}&acity=${t.toLowerCase()}&ddate=${CFG.depart}&rdate=${CFG.ret}&triptype=rt&class=y&quantity=${CFG.adults}&locale=th-TH&curr=THB`;
 const skyUrl = (f, t) => `https://www.skyscanner.co.th/transport/flights/${f.toLowerCase()}/${t.toLowerCase()}/${CFG.depart.slice(2).replace(/-/g, '')}/${CFG.ret.slice(2).replace(/-/g, '')}/?adultsv2=${CFG.adults}&cabinclass=economy&currency=THB&locale=th-TH&market=TH`;
 
+
+// ---------- Facebook promo link (no login) ----------
+const FB_URL = 'https://www.facebook.com/share/151dMkCKJ7f/';
+const FB_LOGIN_TEXT = /Log into Facebook|Log in to Facebook|เข้าสู่ระบบ Facebook|เข้าสู่ระบบบน Facebook/i;
+const FB_HOST = /(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch|fbcdn\.net|messenger\.com)$/i;
+async function facebook(browser) {
+  const out = { checked_at: now, url: FB_URL, status: 'ERROR', note: '', final_url: '', text: '', links: [], prices: [] };
+  const page = await newPage(browser, 'th-TH');
+  try {
+    await page.goto(FB_URL, { timeout: 30000, waitUntil: 'domcontentloaded' });
+    // wait up to 10s for redirects to settle / login wall to appear
+    const t0 = Date.now(); let last = page.url(); let stable = 0;
+    while (Date.now() - t0 < 10000 && stable < 3) {
+      await page.waitForTimeout(1000);
+      const u = page.url(); stable = (u === last) ? stable + 1 : 0; last = u;
+    }
+    out.final_url = page.url();
+    const body = await page.innerText('body').catch(() => '');
+    if (/\/(login|checkpoint|recover)\b|login\.php|[?&]next=/i.test(out.final_url) || FB_LOGIN_TEXT.test(body)) {
+      out.status = 'LOGIN_REQUIRED'; out.note = 'Facebook ขอให้ล็อกอิน - ข้าม ไม่ดึงเนื้อหาโพสต์';
+      return out;
+    }
+    if (BLOCK.test(body)) { out.status = 'BLOCKED'; out.note = 'CAPTCHA/bot block'; return out; }
+    const data = await page.evaluate(() => {
+      const meta = n => (document.querySelector(`meta[property="${n}"],meta[name="${n}"]`) || {}).content || '';
+      const arts = [...document.querySelectorAll('[role=article],article')].map(e => e.innerText).filter(Boolean);
+      const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.href);
+      return { og: [meta('og:title'), meta('og:description')].filter(Boolean).join('\n'), arts: arts.join('\n\n'), hrefs };
+    });
+    const text = (data.arts || data.og || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 2500);
+    const links = new Set();
+    for (let h of data.hrefs) {
+      try {
+        let u = new URL(h);
+        if (/(^|\.)facebook\.com$/i.test(u.hostname) && u.pathname.startsWith('/l.php') && u.searchParams.get('u')) u = new URL(u.searchParams.get('u'));
+        if (/^https?:$/.test(u.protocol) && !FB_HOST.test(u.hostname)) links.add(u.origin + u.pathname + (u.search.length < 200 ? u.search : ''));
+      } catch (e) {}
+    }
+    const hay = [text, data.og].join('\n');
+    const prices = [...new Set([...hay.matchAll(/(?:฿|THB)\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:บาท|THB|฿)/g)].map(m => m[0].trim()))];
+    if (text.length < 40 && !links.size && !prices.length) { out.status = 'EMPTY'; out.note = 'เปิดได้แต่ไม่พบข้อความสาธารณะที่อ่านได้'; return out; }
+    Object.assign(out, { status: 'READABLE', note: 'อ่านข้อความสาธารณะได้', text, links: [...links].slice(0, 20), prices: prices.slice(0, 30) });
+    return out;
+  } catch (e) { out.note = e.message.split('\n')[0]; return out; }
+  finally { await page.context().close().catch(() => {}); console.log(`[facebook] ${out.status}${out.note ? ' - ' + out.note : ''}`); }
+}
+
 // ---------- main ----------
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROMIUM, headless: true, args: ['--no-sandbox'] });
@@ -100,6 +147,7 @@ const skyUrl = (f, t) => `https://www.skyscanner.co.th/transport/flights/${f.toL
     await ota(browser, 'trip.com', f, 'TYO', tripUrl(f, 'TYO'));
     await ota(browser, 'skyscanner', f, 'TYO', skyUrl(f, 'TYO'));
   }
+  const promo = await facebook(browser);
   await browser.close();
 
   fs.mkdirSync(CFG.dir, { recursive: true });
@@ -115,6 +163,7 @@ const skyUrl = (f, t) => `https://www.skyscanner.co.th/transport/flights/${f.toL
   const history = (prev.history || []).concat(ok.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson, total_thb: r.total }))).slice(-1000);
   fs.writeFileSync(CFG.json, JSON.stringify({
     updated: now, threshold_per_person_thb: CFG.threshold, adults: CFG.adults, depart: CFG.depart, return: CFG.ret,
+    promo: { ...promo, last_readable: promo.status === 'READABLE' ? promo : (prev.promo && prev.promo.last_readable) || null },
     latest: rows.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson === '' ? null : r.perPerson, total_thb: r.total === '' ? null : r.total, status: r.status, note: r.note })),
     history,
   }, null, 2) + '\n');

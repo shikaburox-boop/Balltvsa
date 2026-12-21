@@ -33,6 +33,8 @@
   <h2>ราคาล่าสุดที่ยืนยันแล้ว (สถานะ OK) ของแต่ละเส้นทาง</h2>
   <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>อัปเดตเมื่อ</th></tr></thead><tbody id="lastok"></tbody></table></div>
   <p><small>ถ้ารอบล่าสุดของเส้นทางไหนติด CAPTCHA/บล็อก จะยังแสดงราคา OK ครั้งล่าสุดพร้อมวันที่ ไม่มีการเดาราคาใหม่</small></p>
+  <h2>โปรโมชันเพิ่มเติม (Facebook)</h2>
+  <div class="banner" id="promo">กำลังโหลด…</div>
   <h2>ผลการเช็กรอบล่าสุด</h2>
   <div class="scroll"><table><thead><tr><th>เว็บ</th><th>เส้นทาง</th><th class="n">ต่อคน (บาท)</th><th class="n">รวม (บาท)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody id="latest"></tbody></table></div>
   <h2>ประวัติราคาที่ยืนยันแล้ว</h2>
@@ -57,6 +59,21 @@ fetch('./prices.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new E
   const cards = $('cards');
   const card = (k, v) => { const c = document.createElement('div'); c.className = 'card'; const a = document.createElement('div'); a.className = 'k'; a.textContent = k; const z = document.createElement('div'); z.className = 'v'; z.textContent = v; c.append(a, z); cards.appendChild(c); };
   if (ok.length) { const m = ok.reduce((a, c) => c.per_person_thb < a.per_person_thb ? c : a); card('ถูกสุดรอบล่าสุด (ต่อคน)', fmt(m.per_person_thb) + ' ฿'); card('เส้นทาง / เว็บ', m.route + ' · ' + m.source); card('รวม ' + d.adults + ' คน', fmt(m.total_thb) + ' ฿'); }
+  const P = $('promo'); P.textContent = '';
+  const pr = d.promo;
+  if (!pr) P.textContent = 'ยังไม่มีข้อมูลโปรโมชัน';
+  else {
+    const line = (t) => { const e = document.createElement('div'); e.textContent = t; P.appendChild(e); return e; };
+    line(`สถานะรอบล่าสุด: ${pr.status}${pr.note ? ' · ' + pr.note : ''} · ${when(pr.checked_at)}`).className = pr.status === 'READABLE' ? 'OK' : 'UNVERIFIED';
+    const src = pr.status === 'READABLE' ? pr : pr.last_readable;
+    if (src) {
+      if (src !== pr) line(`แสดงข้อมูลที่อ่านได้ครั้งล่าสุด (${when(src.checked_at)})`).style.marginTop = '8px';
+      if (src.text) { const t = document.createElement('pre'); t.style.cssText = 'white-space:pre-wrap;font:inherit;margin:8px 0'; t.textContent = src.text; P.appendChild(t); }
+      if (src.prices && src.prices.length) line('ราคาที่กล่าวถึง: ' + src.prices.join(', '));
+      (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = document.createElement('a'); a.href = x.href; a.textContent = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = document.createElement('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
+    }
+    const a = document.createElement('a'); a.href = pr.url; a.textContent = 'เปิดลิงก์ Facebook ต้นทาง'; a.target = '_blank'; a.rel = 'noopener noreferrer'; const w = document.createElement('div'); w.style.marginTop = '8px'; w.appendChild(a); P.appendChild(w);
+  }
   const lastOk = {}; d.history.forEach(r => { lastOk[r.source + '|' + r.route] = r; });
   const K = $('lastok'); const lo = Object.values(lastOk).sort((a, b) => a.per_person_thb - b.per_person_thb);
   if (!lo.length) { const tr = document.createElement('tr'); const c = td('ยังไม่มีราคาที่ยืนยันได้'); c.colSpan = 5; tr.appendChild(c); K.appendChild(tr); }
