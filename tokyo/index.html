@@ -16,9 +16,9 @@
 <header class="bar">
   <div class="container">
     <h1 class="title">
-      <span>กรุงเทพฯ (BKK)</span>
+      <span>กรุงเทพฯ</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5 3 9.5 7.5 14v-3.2H21V8.2H7.5V5zm9 5L21 14.5 16.5 19v-3.2H3v-2.6h13.5V10z"/></svg>
-      <span>โตเกียว</span>
+      <span>ญี่ปุ่น</span>
     </h1>
     <button class="icon-btn" id="refresh" type="button" aria-label="โหลดราคาใหม่">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
@@ -27,67 +27,32 @@
 </header>
 
 <main class="container">
-  <div class="step"><span class="n">1</span><h2>ราคาที่ยืนยันได้ล่าสุด</h2></div>
-
-  <section aria-label="วันเดินทางและเป้าราคา">
-    <div class="pills">
-      <div class="pill on"><small id="pDates">2 พ.ค. ถึง 9 พ.ค.</small><b id="pBest">THB -</b></div>
-      <div class="pill"><small>ผู้โดยสาร</small><b id="pPax">ผู้ใหญ่ 3 คน</b></div>
-    </div>
-    <div class="meter" id="meter" role="img" aria-label="ราคาเทียบเป้า"><i id="meterFill"></i></div>
-    <div class="meter-text"><span id="gapText">กำลังโหลด</span><span id="targetText"></span></div>
-  </section>
-  <div id="alert" hidden></div>
-
-  <div class="notice">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-    <span>ราคาเป็นบาท รวมภาษี ไม่ยืนยันเรื่องกระเป๋าโหลด ถ้าเว็บใดอ่านราคาไม่ได้รอบนี้ หน้านี้จะแสดงราคาที่ยืนยันได้ครั้งล่าสุดพร้อมวันที่ และไม่เดาราคา</span>
-  </div>
-
-  <div class="sortbar" id="sortbar" hidden>
-    <span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>เรียงจากถูกไปแพง</span>
-    <div class="seg" role="group" aria-label="แสดงราคา">
-      <button type="button" id="vPerson" aria-pressed="true">ต่อคน</button>
-      <button type="button" id="vTotal" aria-pressed="false">รวมทุกคน</button>
-    </div>
-  </div>
-
-  <section class="fares" id="fares" aria-live="polite">
+  <section class="best" id="best" aria-live="polite">
     <div class="skel" aria-label="กำลังโหลดราคา"><i></i><i></i><i></i></div>
     <noscript><div class="state"><h2>ต้องเปิด JavaScript</h2><p>หน้านี้โหลดราคาจากไฟล์ prices.json ด้วย JavaScript</p></div></noscript>
   </section>
+  <div id="alert" hidden></div>
 
-  <section class="card" id="picksWrap" aria-labelledby="picksTitle" hidden>
-    <h2 id="picksTitle">ที่ผู้ช่วยหาเจอ</h2>
-    <p id="picksSum"></p>
-    <div id="picksList"></div>
-    <p class="note" id="picksWhen"></p>
+  <section class="list" id="listWrap" aria-labelledby="listTitle" hidden>
+    <h2 id="listTitle">ตั๋วไป-กลับที่ถูกรองลงมา</h2>
+    <p class="note">ราคาต่อคน เรียงจากถูกไปแพง</p>
+    <div id="rows"></div>
+    <details id="moreWrap" hidden><summary id="moreSum">ดูเพิ่ม</summary><div id="moreRows"></div></details>
   </section>
 
-  <section class="card" id="flexWrap" aria-labelledby="flexTitle" hidden>
-    <h2 id="flexTitle">ถูกสุดทุกเดือน ไปญี่ปุ่น</h2>
-    <p class="note">ค้นไป-กลับ 3 ถึง 14 วัน จากสุวรรณภูมิและดอนเมือง ไปโตเกียว โอซาก้า ฟุกุโอกะ ซัปโปโร นาโกย่า โอกินาว่า ทุกเดือนใน 11 เดือนข้างหน้า ราคาแคชต่อ 1 ตั๋ว ไม่ใช่ราคาสด</p>
-    <div id="flexList"></div>
+  <section class="list" id="liveWrap" aria-labelledby="liveTitle" hidden>
+    <h2 id="liveTitle">ราคาสดที่ยืนยันแล้ว</h2>
+    <p class="note" id="liveNote"></p>
+    <div id="liveRows"></div>
   </section>
 
-  <section class="card" id="cacheWrap" aria-labelledby="cacheTitle" hidden>
-    <h2 id="cacheTitle">ราคาแคชจากตัวแทนขาย</h2>
-    <p class="note">เป็นราคาเก็บไว้ ไม่ใช่ราคาสด และไม่ยืนยันที่นั่ง 3 ที่ ราคาต่อ 1 ตั๋ว ใช้เป็นแนวทางก่อนไปเช็กตอนจองจริง</p>
-    <div id="cacheList"></div>
-  </section>
-
-  <section class="card" id="trendWrap" aria-labelledby="trendTitle" hidden>
-    <h2 id="trendTitle">แนวโน้มราคาถูกสุดต่อคน</h2>
-    <div id="trend"></div>
-  </section>
-
-  <section class="card promo" id="promoWrap" aria-labelledby="promoTitle" hidden>
-    <h2 id="promoTitle">โปรโมชันเพิ่มเติม</h2>
-    <div id="promo"></div>
-  </section>
-
-  <section class="card" id="runWrap" hidden>
-    <details><summary id="runSum">รายละเอียดการเช็กรอบล่าสุด</summary><ul id="runList"></ul></details>
+  <section class="list" id="otherWrap" hidden>
+    <details><summary>ข้อมูลอื่น</summary>
+      <div id="oneWay"></div>
+      <div id="trendWrap" hidden><h3>แนวโน้มราคาถูกสุดต่อคน</h3><div id="trend"></div></div>
+      <div id="promoWrap" hidden><h3>โปรโมชันเพิ่มเติม</h3><div id="promo"></div></div>
+      <h3>เช็กรอบล่าสุด</h3><ul id="runList"></ul>
+    </details>
   </section>
 </main>
 
@@ -97,75 +62,89 @@ const fmt = n => Number(n).toLocaleString('th-TH');
 const when = s => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' });
 const dshort = s => new Date(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
 const dNoYear = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
+const dYear = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
-const SRC = { google_flights: 'Google Flights' };
-const AP = { BKK: ['BKK', 'สุวรรณภูมิ'], DMK: ['DMK', 'ดอนเมือง'], NRT: ['NRT', 'โตเกียว นาริตะ'], HND: ['HND', 'โตเกียว ฮาเนดะ'] };
 const NS = 'http://www.w3.org/2000/svg';
-const PLANE = 'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z';
-const plane = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', PLANE); s.appendChild(p); return s; };
+const CITY = { BKK: 'กรุงเทพฯ สุวรรณภูมิ', DMK: 'กรุงเทพฯ ดอนเมือง', NRT: 'โตเกียว นาริตะ', HND: 'โตเกียว ฮาเนดะ', TYO: 'โตเกียว' };
+const OKHOST = { 'www.google.com': 'Google Flights', 'www.aviasales.com': 'ตัวแทนขาย' };
+const PICKUSER = 'user';
 
-let DATA = null;
-let view = location.hash === '#total' ? 'total' : 'person';
-
-function setView(v, push) {
-  view = v;
-  $('vPerson').setAttribute('aria-pressed', String(v === 'person'));
-  $('vTotal').setAttribute('aria-pressed', String(v === 'total'));
-  if (push) history.replaceState(null, '', v === 'total' ? '#total' : location.pathname + location.search);
-  if (DATA) renderFares(DATA);
+function linkRow(urls) {
+  const w = el('div', 'links');
+  urls.forEach(u => { try { const x = new URL(u); if (x.protocol !== 'https:' || !OKHOST[x.hostname]) return; const a = el('a', null, OKHOST[x.hostname]); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; w.appendChild(a); } catch (e) {} });
+  return w.childNodes.length ? w : null;
 }
-$('vPerson').addEventListener('click', () => setView('person', true));
-$('vTotal').addEventListener('click', () => setView('total', true));
-window.addEventListener('hashchange', () => setView(location.hash === '#total' ? 'total' : 'person', false));
 
 function verified(d) {
   const last = {}; d.history.forEach(r => { last[r.source + '|' + r.route] = r; });
   return Object.values(last).sort((a, b) => a.per_person_thb - b.per_person_thb);
 }
 
-function stateBox(title, text, withRetry) {
-  const box = el('div', 'state'); box.appendChild(el('h2', null, title)); box.appendChild(el('p', null, text));
-  if (withRetry) { const b = el('button', 'btn', 'ลองอีกครั้ง'); b.type = 'button'; b.addEventListener('click', load); box.appendChild(b); }
-  return box;
+/* one list: round-trip fares from the flexible search, cached round trips, and fares the user reported */
+function collect(d, picks) {
+  const out = [];
+  (d.flex || []).forEach(x => out.push({ place: x.city, dates: `${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`, price: x.price_thb, meta: `สาย ${x.airline}${x.transfers ? ` แวะ ${x.transfers} ครั้ง` : ' บินตรง'}`, tag: 'แคช', links: [x.google_url, x.book_url] }));
+  (d.cached || []).filter(x => x.type === 'round_trip').forEach(x => out.push({ place: CITY[(x.route || '').split('-')[1]] || x.route, dates: `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)}`, price: x.price_thb, meta: `สาย ${x.airline}`, tag: 'แคช', links: [x.google_url, x.book_url] }));
+  ((picks && picks.items) || []).filter(x => x.kind === PICKUSER).forEach(x => out.push({ place: x.title, dates: '', price: x.per_person_thb, meta: '', tag: 'จากคุณ', links: x.links || [] }));
+  return out.filter(x => x.price > 0).sort((a, b) => a.price - b.price);
 }
 
-function renderHead(d, list) {
-  const T = d.threshold_per_person_thb;
-  $('pDates').textContent = `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)}`;
-  $('pPax').textContent = `ผู้ใหญ่ ${d.adults} คน`;
-  $('targetText').textContent = `เป้า ${fmt(T)} บาทต่อคน`;
-  const A = $('alert'); A.hidden = true; clear(A);
-  if (!list.length) { $('pBest').textContent = 'ยังไม่มีราคา'; $('meterFill').style.width = '0'; $('gapText').textContent = 'รอรอบเช็กถัดไป'; return; }
-  const b = list[0];
-  $('pBest').textContent = `THB ${fmt(b.per_person_thb)}`;
-  $('meterFill').style.width = Math.min(100, Math.round(T / b.per_person_thb * 100)) + '%';
-  const gap = b.per_person_thb - T;
-  $('gapText').textContent = gap > 0 ? `ต้องลดอีก ${fmt(gap)} บาทต่อคนถึงเป้า` : 'ต่ำกว่าเป้าแล้ว';
-  const hit = list.filter(r => r.per_person_thb < T);
-  if (hit.length) { A.className = 'alert'; A.hidden = false; A.textContent = `พบราคาต่ำกว่า ${fmt(T)} บาทต่อคน: ` + hit.map(h => `${h.route} ${fmt(h.per_person_thb)}`).join(', '); }
+function row(x) {
+  const r = el('div', 'row');
+  const w = el('div', 'where'); w.appendChild(el('b', null, x.place));
+  const sub = [x.dates, x.meta].filter(Boolean).join(' ');
+  if (sub) w.appendChild(el('small', null, sub));
+  const c = el('div', 'cost'); c.appendChild(el('b', null, fmt(x.price))); c.appendChild(el('small', null, 'บาท ' + (x.tag === 'จากคุณ' ? 'ต่อคน' : 'ต่อคน')));
+  r.append(w, c);
+  const f = el('div', 'under'); f.appendChild(el('span', 'tag', x.tag === 'แคช' ? 'ราคาแคช ยังไม่ยืนยัน' : 'จากคุณ ยังไม่ได้เช็กซ้ำ'));
+  const lk = linkRow(x.links || []); if (lk) f.appendChild(lk);
+  r.appendChild(f); return r;
 }
 
-function renderFares(d) {
-  const list = verified(d), F = clear($('fares')), total = view === 'total';
-  $('sortbar').hidden = !list.length;
-  if (!list.length) { F.appendChild(stateBox('ยังไม่มีราคาที่ยืนยันได้', 'รอบเช็กถัดไปจะลองดึงราคาอีกครั้ง ราคาจะขึ้นที่นี่ทันทีที่อ่านได้จริง', false)); return; }
-  list.forEach((r, i) => {
-    const [from, to] = r.route.split('-'), a = AP[from] || [from, ''], b = AP[to] || [to, ''];
-    const card = el('article', 'fare' + (i === 0 ? ' top' : ''));
-    if (i === 0) card.appendChild(el('span', 'flag', 'ถูกสุด'));
-    const leg = el('div', 'leg');
-    const l = el('div', 'ap'); l.appendChild(el('b', null, a[0])); l.appendChild(el('small', null, a[1]));
-    const m = el('div', 'mid'); m.appendChild(plane());
-    const rr = el('div', 'ap'); rr.appendChild(el('b', null, b[0])); rr.appendChild(el('small', null, b[1]));
-    const p = el('div', 'price'); p.appendChild(el('span', 'ccy', 'THB')); p.appendChild(el('span', 'amt', fmt(total ? r.total_thb : r.per_person_thb))); p.appendChild(el('small', null, total ? `รวม ${d.adults} คน` : 'ต่อคน'));
-    leg.append(l, m, rr, p);
-    const foot = el('div', 'foot');
-    const src = el('span', 'src'); src.appendChild(plane()); src.appendChild(document.createTextNode(SRC[r.source] || r.source));
-    const sum = el('span', 'sum', total ? `ต่อคน ${fmt(r.per_person_thb)}` : `รวม ${d.adults} คน ${fmt(r.total_thb)}`);
-    foot.append(src, sum, el('span', null, 'อัปเดต ' + when(r.checked_at)));
-    card.append(leg, foot); F.appendChild(card);
-  });
+function renderBest(d, all, live) {
+  const T = d.threshold_per_person_thb, B = clear($('best')), A = $('alert'); A.hidden = true; clear(A);
+  const top = all[0] || (live[0] && { place: CITY[live[0].route.split('-')[1]] || live[0].route, dates: `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)}`, price: live[0].per_person_thb, tag: 'สด', links: [] });
+  if (!top) { B.appendChild(el('div', 'state', 'ยังไม่มีราคา รอรอบเช็กถัดไป')); return; }
+  const card = el('div', 'bestcard');
+  card.appendChild(el('small', 'k', 'ถูกสุดที่เจอ ไป-กลับ ผู้ใหญ่ ' + d.adults + ' คน'));
+  const pr = el('div', 'big'); pr.appendChild(el('span', 'amt', fmt(top.price))); pr.appendChild(el('span', 'ccy', 'บาทต่อคน')); card.appendChild(pr);
+  card.appendChild(el('p', 'dest', top.place + (top.dates ? ' ' + top.dates : '')));
+  const gap = top.price - T;
+  const m = el('div', 'meter'); const i = document.createElement('i'); i.style.width = Math.min(100, Math.round(T / top.price * 100)) + '%'; m.appendChild(i); card.appendChild(m);
+  card.appendChild(el('p', 'gap', gap > 0 ? `เป้า ${fmt(T)} บาทต่อคน ต้องลดอีก ${fmt(gap)} บาท` : `ต่ำกว่าเป้า ${fmt(T)} บาทแล้ว`));
+  if (top.tag === 'แคช') card.appendChild(el('p', 'warn', 'เป็นราคาแคช ยังไม่ยืนยันสด กดดูตั๋วเพื่อเช็กราคาจริงก่อนจอง'));
+  const lk = linkRow(top.links || []); if (lk) { lk.classList.add('big-links'); card.appendChild(lk); }
+  B.appendChild(card);
+  const hit = all.filter(x => x.price < T);
+  if (hit.length) { A.className = 'alert'; A.hidden = false; A.textContent = `พบ ${hit.length} รายการต่ำกว่า ${fmt(T)} บาทต่อคน`; }
+}
+
+function renderList(all) {
+  const rest = all.slice(1), show = rest.slice(0, 5), more = rest.slice(5);
+  $('listWrap').hidden = !rest.length;
+  clear($('rows')); show.forEach(x => $('rows').appendChild(row(x)));
+  $('moreWrap').hidden = !more.length; clear($('moreRows'));
+  if (more.length) { $('moreSum').textContent = `ดูเพิ่มอีก ${more.length} รายการ`; more.forEach(x => $('moreRows').appendChild(row(x))); }
+}
+
+function renderLive(d, live) {
+  $('liveWrap').hidden = !live.length; if (!live.length) return;
+  $('liveNote').textContent = `Google Flights ${dNoYear(d.depart)} ถึง ${dNoYear(d.return)} ผู้ใหญ่ ${d.adults} คน อัปเดต ${when(live[0].checked_at)}`;
+  const L = clear($('liveRows'));
+  live.forEach(r => { const [f, t] = r.route.split('-'); L.appendChild(row({ place: `${CITY[f] || f} ไป ${CITY[t] || t}`, dates: `รวม ${d.adults} คน ${fmt(r.total_thb)} บาท`, price: r.per_person_thb, meta: '', tag: 'สด', links: [] })); });
+  L.querySelectorAll('.tag').forEach(n => { n.textContent = 'ราคาสด ยืนยันแล้ว'; });
+}
+
+function renderOther(d) {
+  const ow = clear($('oneWay'));
+  (d.cached || []).filter(x => x.type !== 'round_trip').forEach(x => ow.appendChild(el('p', 'note', `${x.type === 'one_way_out' ? 'เที่ยวไป' : 'เที่ยวกลับ'} ${x.route} ${fmt(x.price_thb)} บาทต่อตั๋ว (แคช เที่ยวเดียว ใช้เทียบกับไป-กลับไม่ได้)`)));
+  renderTrend(d); renderPromo(d);
+  const L = clear($('runList'));
+  const SRC = { google_flights: 'Google Flights' };
+  d.latest.forEach(r => L.appendChild(el('li', null, `${SRC[r.source] || r.source} ${r.route} ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาทต่อคน' : ''}`)));
+  L.appendChild(el('li', null, 'อัปเดต ' + when(d.updated)));
+  $('otherWrap').hidden = false;
 }
 
 function renderTrend(d) {
@@ -189,61 +168,21 @@ function renderPromo(d) {
   (src.links || []).forEach(u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return; const a = el('a', null, x.href); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; const w = el('div'); w.appendChild(a); P.appendChild(w); } catch (e) {} });
 }
 
-const KIND = { live: 'ราคาสด ยืนยันแล้ว', cache: 'ราคาแคช ยังไม่ยืนยัน', user: 'จากคุณ ยังไม่ได้เช็กซ้ำ' };
-function renderPicks(p) {
-  if (!p || !(p.items || []).length) return;
-  $('picksWrap').hidden = false; $('picksSum').textContent = p.summary || ''; $('picksWhen').textContent = 'อัปเดต ' + when(p.updated);
-  const L = clear($('picksList'));
-  p.items.forEach(x => {
-    const row = el('div', 'pick');
-    row.appendChild(el('b', null, x.title));
-    const pr = el('div', 'foot'); pr.appendChild(el('span', 'sum', `THB ${fmt(x.per_person_thb)} ต่อคน`)); pr.appendChild(el('span', null, `รวม 3 คน ${fmt(x.total_thb)}`)); pr.appendChild(el('span', null, KIND[x.kind] || x.kind));
-    row.appendChild(pr); row.appendChild(el('small', null, x.note)); const lk = linkRow(x.links || []); if (lk) row.appendChild(lk); L.appendChild(row);
-  });
-}
-function renderFlex(d) {
-  const f = d.flex || [], W = $('flexWrap'); W.hidden = !f.length; if (!f.length) return;
-  const L = clear($('flexList'));
-  f.forEach(x => { const row = el('div', 'pick'); row.appendChild(el('b', null, `${x.city} ${x.route} ${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`)); const ft = el('div', 'foot'); ft.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); ft.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง`)); ft.appendChild(el('span', null, `ผ่าน ${x.gate || 'ไม่ระบุ'}`)); row.appendChild(ft); const lk = linkRow([x.google_url, x.book_url]); if (lk) row.appendChild(lk); L.appendChild(row); });
-}
-const OKHOST = { 'www.google.com': 'เปิดใน Google Flights', 'www.aviasales.com': 'ดูตั๋วนี้ที่ตัวแทนขาย' };
-function linkRow(urls) {
-  const w = el('div', 'links');
-  urls.forEach(u => { try { const x = new URL(u); if (x.protocol !== 'https:' || !OKHOST[x.hostname]) return; const a = el('a', null, OKHOST[x.hostname]); a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; w.appendChild(a); } catch (e) {} });
-  return w.childNodes.length ? w : null;
-}
-const CT = { round_trip: 'ไป-กลับ', one_way_out: 'เที่ยวไป', one_way_back: 'เที่ยวกลับ' };
-function renderCache(d) {
-  const c = d.cached || [], W = $('cacheWrap'); W.hidden = !c.length; if (!c.length) return;
-  const L = clear($('cacheList'));
-  c.forEach(x => { const box = el('div', 'pick'); const row = el('div', 'foot'); row.appendChild(el('span', 'src', `${CT[x.type] || x.type} ${x.route}`)); row.appendChild(el('span', 'sum', `THB ${fmt(x.price_thb)} ต่อตั๋ว`)); row.appendChild(el('span', null, `สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'}`)); box.appendChild(row); const lk = linkRow([x.google_url, x.book_url]); if (lk) box.appendChild(lk); L.appendChild(box); });
-}
-
-function renderRun(d) {
-  $('runWrap').hidden = false; $('runSum').textContent = `รายละเอียดการเช็กรอบล่าสุด ${when(d.updated)}`;
-  const L = clear($('runList'));
-  d.latest.forEach(r => L.appendChild(el('li', null, `${SRC[r.source] || r.source} ${r.route} ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาทต่อคน' : ''}`)));
-  if (d.promo) L.appendChild(el('li', null, `Facebook ${d.promo.status}`));
-}
-
-function render(d) {
-  DATA = d;
-  const list = verified(d);
-  renderHead(d, list); renderFares(d); renderFlex(d); renderCache(d); renderTrend(d); renderPromo(d); renderRun(d);
+function render(d, picks) {
+  const live = verified(d), all = collect(d, picks);
+  renderBest(d, all, live); renderList(all); renderLive(d, live); renderOther(d);
 }
 
 function load() {
   const btn = $('refresh'); btn.disabled = true;
-  const F = clear($('fares')); const s = el('div', 'skel'); s.setAttribute('aria-label', 'กำลังโหลดราคา'); s.append(document.createElement('i'), document.createElement('i'), document.createElement('i')); F.appendChild(s);
-  fetch('./prices.json', { cache: 'no-store' })
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(render)
-    .then(() => fetch('./picks.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(renderPicks).catch(() => {}))
-    .catch(e => { clear($('fares')).appendChild(stateBox('โหลดราคาไม่สำเร็จ', `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`, true)); $('sortbar').hidden = true; })
+  Promise.all([
+    fetch('./prices.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+    fetch('./picks.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([d, p]) => render(d, p))
+    .catch(e => { const B = clear($('best')); const s = el('div', 'state'); s.appendChild(el('h2', null, 'โหลดราคาไม่สำเร็จ')); s.appendChild(el('p', null, `${e.message} ลองโหลดอีกครั้ง หรือรอรอบเช็กถัดไป`)); const b = el('button', 'btn', 'ลองอีกครั้ง'); b.type = 'button'; b.addEventListener('click', load); s.appendChild(b); B.appendChild(s); })
     .finally(() => { btn.disabled = false; });
 }
 $('refresh').addEventListener('click', load);
-setView(view, false);
 load();
 </script>
 </body>
