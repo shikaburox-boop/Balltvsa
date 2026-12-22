@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '0 1,13 * * *'   # วันละ 2 ครั้ง 01:00 และ 13:00 UTC = 08:00 และ 20:00 เวลาไทย
   workflow_dispatch:
+concurrency:
+  group: check-tokyo-flight
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -26,7 +29,7 @@ jobs:
           git add tokyo/prices.json tokyo/price_log.csv
           if ! git diff --cached --quiet; then
             git commit -m "chore: update Tokyo price log"
-            git pull --rebase
+            git pull --rebase -X theirs
             git push
           fi
       - name: Fail loudly if price below threshold
