@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T07:41:06Z",
+  "updated": "2026-12-22T13:25:39.627Z",
   "summary": "ค้นยืดหยุ่นทุกเดือนไปญี่ปุ่นแล้ว ถูกสุดที่เจอคือโอซาก้า ราว 10,259 บาทต่อคน (ราคาแคช ยังไม่ยืนยันสด) ยังไม่มีไป-กลับต่ำกว่า 8,000 บาทต่อคน ส่วนโตเกียวถูกสุดราว 12,068 บาทต่อคน",
   "items": [
     {
@@ -29,8 +29,11 @@
       "title": "BKK ไป NRT 2 ถึง 9 พ.ค. 2027 สาย Xiamen Airlines แวะ 1 ครั้งทั้งไปและกลับ",
       "per_person_thb": 13220,
       "total_thb": 39660,
-      "note": "ราคาจากหน้าจอแอปที่คุณส่งมา ผมยังเช็กซ้ำเองไม่ได้ ไม่ทราบว่ารวมกระเป๋าโหลดหรือไม่ ต่อเครื่องนาน 10 ถึง 23 ชั่วโมงในบางเที่ยว",
-      "links": []
+      "note": "ราคาจากหน้าจอแอปที่คุณส่งมา ยังไม่ทราบว่าแอปไหน ลิงก์ด้านล่างเป็นหน้าค้นหาเดียวกัน เช็กสด 22 ธ.ค. 2026 พบ Xiamen ที่ Skyscanner 12,940 (กระเป๋าโหลดยังไม่ยืนยัน) และ Trip.com 13,345 (รวมกระเป๋าโหลด 23 กก. รวมส่วนลด PromptPay) ต่อคน",
+      "links": [
+        "https://www.skyscanner.co.th/transport/flights/bkk/nrt/270502/270509/?adultsv2=3&cabinclass=economy&currency=THB&locale=th-TH&market=TH",
+        "https://th.trip.com/flights/showfarefirst?dcity=bkk&acity=tyo&ddate=2027-05-02&rdate=2027-05-09&triptype=rt&class=y&quantity=3&locale=th-TH&curr=THB"
+      ]
     },
     {
       "kind": "live",

@@ -36,7 +36,6 @@ function gfLink(from, to, dep, ret) {
 }
 const aviaLink = l => (l && l.startsWith('/search/') ? 'https://www.aviasales.com' + l : '');
 const BLOCK = /captcha|verify you are human|are you a robot|unusual traffic|access denied|press\s*&\s*hold|px-captcha|ยืนยันว่าคุณเป็นมนุษย์|ไม่ใช่หุ่นยนต์|ตรวจพบการเข้าชมที่ผิดปกติ|cf-challenge|just a moment/i;
-const OTHER_CCY = /\b(SGD|USD|EUR|JPY|MYR|HKD|CNY|GBP|AUD|KRW|TWD|INR)\b|S\$|US\$|€|¥/;
 const prices = (t) => [...t.matchAll(/(?:THB|฿)\s?([\d]{1,3}(?:,\d{3})+|\d{4,6})/g)].map(m => +m[1].replace(/,/g, ''));
 
 const rows = [];
@@ -65,9 +64,14 @@ async function google(browser, from, to) {
       const t = await page.innerText('body');
       if (BLOCK.test(t) || /\/sorry\//.test(page.url())) { add('google_flights', route, '', '', 'BLOCKED', 'CAPTCHA/bot block: ' + page.url().slice(0, 80)); return; }
       if (/สกุลเงิน\s*THB|Currency\s*THB/.test(t) === false) { lastErr = 'ยืนยันสกุลเงิน THB ไม่ได้'; continue; }
-      const idx = t.search(/Duration|ระยะเวลา/);
-      const body = idx >= 0 ? t.slice(idx) : t;
-      const list = prices(body);
+      // Skip the header and drop "other dates for ฿x" suggestions, which are not fares for these dates.
+      const fares = s => { const i = s.search(/Duration|ระยะเวลา/); return prices((i >= 0 ? s.slice(i) : s).replace(/(?:ในราคา|for)\s*(?:THB|฿)\s?[\d,]+/g, '')); };
+      const list = fares(t);
+      try { // cheaper fares can be hidden below "View more flights"
+        await page.getByRole('button', { name: /ดูเที่ยวบินเพิ่มเติม|View more flights/ }).first().click({ timeout: 5000 });
+        await page.waitForTimeout(8000);
+        list.push(...fares(await page.innerText('body')));
+      } catch (e) { console.log(`[google_flights] ${route}: กด "ดูเที่ยวบินเพิ่มเติม" ไม่ได้`); }
       if (!list.length) { lastErr = 'ไม่พบราคา (หน้า error/ไม่มีผลลัพธ์) ครั้งที่ ' + attempt; continue; }
       const total = Math.min(...list);
       add('google_flights', route, Math.round(total / CFG.adults), total, 'OK',
@@ -79,28 +83,44 @@ async function google(browser, from, to) {
   add('google_flights', route, '', '', 'ERROR', lastErr);
 }
 
-// ---------- generic OTA (trip.com / skyscanner) ----------
-async function ota(browser, source, from, to, url) {
-  const route = `${from}-${to}`;
+// ---------- trip.com / skyscanner ----------
+const num = s => +s.replace(/,/g, '');
+// Read only prices the site itself labels as per person; other numbers on the page (date strip, price-alert target) are ignored.
+const OTA = {
+  'trip.com': {
+    note: 'ไป-กลับต่อคน ตั๋วถูกสุดบนหน้า; ราคาอาจรวมส่วนลด PromptPay; เช็กกระเป๋าโหลดในหน้าจองอีกครั้ง',
+    parse: t => [...t.matchAll(/฿\s?([\d,]+)\s*\n(?:[^\n฿]*\n){0,3}?\s*ไป-กลับ\s*ต่อคน/g)].map(m => ({ perPerson: num(m[1]), total: num(m[1]) * CFG.adults })),
+  },
+  skyscanner: {
+    note: 'ราคาต่อคนรวมภาษีและค่าธรรมเนียม; ค่ากระเป๋าโหลดไม่ยืนยัน',
+    prepare: page => page.getByRole('radio', { name: /ถูกที่สุด/ }).first().click({ timeout: 5000 }),
+    parse: t => [...t.matchAll(/฿\s?([\d,]+) ต่อคน\s*ยอดรวม\s*฿\s?([\d,]+)/g)].map(m => ({ perPerson: num(m[1]), total: num(m[2]) })),
+  },
+};
+async function ota(browser, source, route, url) {
   const page = await newPage(browser, 'th-TH');
   try {
-    await page.goto(url, { timeout: 45000, waitUntil: 'domcontentloaded' });
+    const res = await page.goto(url, { timeout: 45000, waitUntil: 'domcontentloaded' });
+    const code = res ? res.status() : 0;
+    if ([403, 429, 432].includes(code)) return add(source, route, '', '', 'BLOCKED', `โดนบอทบล็อก (HTTP ${code})`);
     await page.waitForTimeout(20000);
+    if (/captcha/i.test(page.url())) return add(source, route, '', '', 'BLOCKED', 'โดนบอทบล็อก (เว็บส่งไปหน้า CAPTCHA)');
+    if (OTA[source].prepare) {
+      await OTA[source].prepare(page).then(() => page.waitForTimeout(5000)).catch(() => {});
+    }
     const t = await page.innerText('body');
-    if (BLOCK.test(t)) return add(source, route, '', '', 'BLOCKED', 'CAPTCHA/bot block ตรวจพบในหน้า');
-    const hasThb = /THB|฿|บาท/.test(t);
-    if (!hasThb) return add(source, route, '', '', 'ERROR', 'ไม่พบสกุลเงิน THB ในหน้า (อาจสลับเป็นสกุลอื่น) - ข้าม');
-    if (OTHER_CCY.test(t)) return add(source, route, '', '', 'ERROR', 'หน้าแสดงสกุลเงินอื่นปนอยู่ - ข้ามเพื่อไม่ให้เดาราคา');
-    const list = prices(t);
-    if (!list.length) return add(source, route, '', '', 'ERROR', 'หน้าโหลดแต่ parse ราคา THB ไม่ได้');
-    const v = Math.min(...list);
-    // Basis (per person vs total) is not stated reliably on these sites; flag it, do not guess.
-    add(source, route, '', '', 'UNVERIFIED', `ราคาต่ำสุดบนหน้า ${v} THB แต่ยืนยันไม่ได้ว่าเป็นต่อคนหรือรวม - ไม่นำไปคำนวณ`);
+    const list = OTA[source].parse(t);
+    if (!list.length) {
+      if (BLOCK.test(t)) return add(source, route, '', '', 'BLOCKED', 'โดนบอทบล็อก (หน้าแสดง CAPTCHA/ตรวจสอบบอท)');
+      return add(source, route, '', '', 'ERROR', `ไม่พบราคาต่อคนเป็น THB ในหน้า (HTTP ${code})`);
+    }
+    const best = list.reduce((a, c) => (c.perPerson < a.perPerson ? c : a));
+    add(source, route, best.perPerson, best.total, 'OK', OTA[source].note);
   } catch (e) { add(source, route, '', '', 'ERROR', e.message.split('\n')[0]); }
   finally { await page.context().close().catch(() => {}); }
 }
-const tripUrl = (f, t) => `https://th.trip.com/flights/showfare?dcity=${f.toLowerCase()}&acity=${t.toLowerCase()}&ddate=${CFG.depart}&rdate=${CFG.ret}&triptype=rt&class=y&quantity=${CFG.adults}&locale=th-TH&curr=THB`;
-const skyUrl = (f, t) => `https://www.skyscanner.co.th/transport/flights/${f.toLowerCase()}/${t.toLowerCase()}/${CFG.depart.slice(2).replace(/-/g, '')}/${CFG.ret.slice(2).replace(/-/g, '')}/?adultsv2=${CFG.adults}&cabinclass=economy&currency=THB&locale=th-TH&market=TH`;
+const tripUrl = () => `https://th.trip.com/flights/showfarefirst?dcity=bkk&acity=tyo&ddate=${CFG.depart}&rdate=${CFG.ret}&triptype=rt&class=y&quantity=${CFG.adults}&locale=th-TH&curr=THB`;
+const skyUrl = f => `https://www.skyscanner.co.th/transport/flights/${f.toLowerCase()}/tyoa/${CFG.depart.slice(2).replace(/-/g, '')}/${CFG.ret.slice(2).replace(/-/g, '')}/?adultsv2=${CFG.adults}&cabinclass=economy&currency=THB&locale=th-TH&market=TH`;
 
 
 // ---------- Facebook promo link (no login) ----------
@@ -182,7 +202,7 @@ async function travelpayouts() {
       const x = await tpGet(j.o, j.d, j.dep, j.ret);
       if (!x) { add('travelpayouts_cache', route, '', '', 'NO_DATA', `${j.type}: ไม่มีราคาในแคชของวันนี้`); continue; }
       const key = [j.type, x.price, x.airline, x.departure_at].join('|'); if (seen.has(key)) continue; seen.add(key);
-      const item = { checked_at: now, type: j.type, route, price_thb: x.price, airline: x.airline, gate: x.gate || '', transfers: x.transfers, departure_at: x.departure_at, return_at: x.return_at || '', google_url: gfLink(j.o, j.d, j.dep, j.ret), book_url: aviaLink(x.link) };
+      const item = { checked_at: now, type: j.type, route, price_thb: x.price, airline: x.airline, gate: x.gate || '', transfers: x.transfers, return_transfers: x.return_transfers, departure_at: x.departure_at, return_at: x.return_at || '', google_url: gfLink(j.o, j.d, j.dep, j.ret), book_url: aviaLink(x.link) };
       cached.push(item);
       add('travelpayouts_cache', route, '', '', 'CACHED', `${j.type}: ${x.price} THB ต่อตั๋ว สาย ${x.airline} แวะ ${x.transfers} ครั้ง ผ่าน ${x.gate || 'ไม่ระบุ'} (แคช ไม่ใช่ราคาสด)`);
     } catch (e) { add('travelpayouts_cache', route, '', '', 'ERROR', `${j.type}: ${e.message}`); }
@@ -206,7 +226,7 @@ async function flexSearch() {
       const x = await r.json(); if (!x.success) throw new Error('API ไม่สำเร็จ');
       for (const t of x.data || []) {
         const days = Math.round((new Date(t.return_at) - new Date(t.departure_at)) / 864e5);
-        if (days >= FLEX.minDays && days <= FLEX.maxDays && t.departure_at.slice(0, 10) >= FLEX.earliest && t.return_at.slice(0, 10) <= FLEX.latest) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '', google_url: gfLink(t.origin_airport || j.o, t.destination_airport || j.d, t.departure_at.slice(0, 10), t.return_at.slice(0, 10)), book_url: aviaLink(t.link) });
+        if (days >= FLEX.minDays && days <= FLEX.maxDays && t.departure_at.slice(0, 10) >= FLEX.earliest && t.return_at.slice(0, 10) <= FLEX.latest) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, return_transfers: t.return_transfers, gate: t.gate || '', google_url: gfLink(t.origin_airport || j.o, t.destination_airport || j.d, t.departure_at.slice(0, 10), t.return_at.slice(0, 10)), book_url: aviaLink(t.link) });
       }
     } catch (e) { fails++; lastErr = e.message; }
   }
@@ -222,10 +242,8 @@ async function flexSearch() {
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROMIUM, headless: true, args: ['--no-sandbox'] });
   for (const f of CFG.origins) for (const t of CFG.dests) await google(browser, f, t);
-  for (const f of CFG.origins) {
-    await ota(browser, 'trip.com', f, 'TYO', tripUrl(f, 'TYO'));
-    await ota(browser, 'skyscanner', f, 'TYO', skyUrl(f, 'TYO'));
-  }
+  await ota(browser, 'trip.com', 'BKKALL-TYO', tripUrl()); // city code: covers BKK and DMK
+  for (const f of CFG.origins) await ota(browser, 'skyscanner', `${f}-TYO`, skyUrl(f));
   const promo = await facebook(browser);
   await travelpayouts();
   await flexSearch();

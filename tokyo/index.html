@@ -66,8 +66,10 @@ const dYear = s => new Date(s + 'T00:00:00+07:00').toLocaleDateString('th-TH', {
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
 const NS = 'http://www.w3.org/2000/svg';
-const CITY = { BKK: 'กรุงเทพฯ สุวรรณภูมิ', DMK: 'กรุงเทพฯ ดอนเมือง', NRT: 'โตเกียว นาริตะ', HND: 'โตเกียว ฮาเนดะ', TYO: 'โตเกียว' };
-const OKHOST = { 'www.google.com': 'Google Flights', 'www.aviasales.com': 'ตัวแทนขาย' };
+const CITY = { BKK: 'กรุงเทพฯ สุวรรณภูมิ', DMK: 'กรุงเทพฯ ดอนเมือง', NRT: 'โตเกียว นาริตะ', HND: 'โตเกียว ฮาเนดะ', TYO: 'โตเกียว', BKKALL: 'กรุงเทพฯ ทุกสนามบิน' };
+const OKHOST = { 'www.google.com': 'Google Flights', 'www.aviasales.com': 'ตัวแทนขาย', 'th.trip.com': 'Trip.com', 'www.skyscanner.co.th': 'Skyscanner' };
+const SRC = { google_flights: 'Google Flights', 'trip.com': 'Trip.com', skyscanner: 'Skyscanner' };
+const stops = x => { const a = x.transfers, b = x.return_transfers; if (b == null) return a ? ` ขาไปแวะ ${a} ครั้ง` : ' ขาไปบินตรง'; return a || b ? ` แวะ ขาไป ${a} ขากลับ ${b} ครั้ง` : ' บินตรง'; };
 const PICKUSER = 'user';
 
 function linkRow(urls) {
@@ -84,7 +86,7 @@ function verified(d) {
 /* one list: round-trip fares from the flexible search, cached round trips, and fares the user reported */
 function collect(d, picks) {
   const out = [];
-  (d.flex || []).forEach(x => out.push({ place: x.city, dates: `${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`, price: x.price_thb, meta: `สาย ${x.airline}${x.transfers ? ` แวะ ${x.transfers} ครั้ง` : ' บินตรง'}`, tag: 'แคช', links: [x.google_url, x.book_url] }));
+  (d.flex || []).forEach(x => out.push({ place: x.city, dates: `${dNoYear(x.depart)} ถึง ${dNoYear(x.return)} ${x.days} วัน`, price: x.price_thb, meta: `สาย ${x.airline}${stops(x)}`, tag: 'แคช', links: [x.google_url, x.book_url] }));
   (d.cached || []).filter(x => x.type === 'round_trip').forEach(x => out.push({ place: CITY[(x.route || '').split('-')[1]] || x.route, dates: `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)}`, price: x.price_thb, meta: `สาย ${x.airline}`, tag: 'แคช', links: [x.google_url, x.book_url] }));
   ((picks && picks.items) || []).filter(x => x.kind === PICKUSER).forEach(x => out.push({ place: x.title, dates: '', price: x.per_person_thb, meta: '', tag: 'จากคุณ', links: x.links || [] }));
   return out.filter(x => x.price > 0).sort((a, b) => a.price - b.price);
@@ -130,9 +132,9 @@ function renderList(all) {
 
 function renderLive(d, live) {
   $('liveWrap').hidden = !live.length; if (!live.length) return;
-  $('liveNote').textContent = `Google Flights ${dNoYear(d.depart)} ถึง ${dNoYear(d.return)} ผู้ใหญ่ ${d.adults} คน อัปเดต ${when(live[0].checked_at)}`;
+  $('liveNote').textContent = `${dNoYear(d.depart)} ถึง ${dNoYear(d.return)} ผู้ใหญ่ ${d.adults} คน อัปเดต ${when(live[0].checked_at)}`;
   const L = clear($('liveRows'));
-  live.forEach(r => { const [f, t] = r.route.split('-'); L.appendChild(row({ place: `${CITY[f] || f} ไป ${CITY[t] || t}`, dates: `รวม ${d.adults} คน ${fmt(r.total_thb)} บาท`, price: r.per_person_thb, meta: '', tag: 'สด', links: [] })); });
+  live.forEach(r => { const [f, t] = r.route.split('-'); L.appendChild(row({ place: `${CITY[f] || f} ไป ${CITY[t] || t}`, dates: `รวม ${d.adults} คน ${fmt(r.total_thb)} บาท`, price: r.per_person_thb, meta: SRC[r.source] || r.source, tag: 'สด', links: [] })); });
   L.querySelectorAll('.tag').forEach(n => { n.textContent = 'ราคาสด ยืนยันแล้ว'; });
 }
 
@@ -141,7 +143,6 @@ function renderOther(d) {
   (d.cached || []).filter(x => x.type !== 'round_trip').forEach(x => ow.appendChild(el('p', 'note', `${x.type === 'one_way_out' ? 'เที่ยวไป' : 'เที่ยวกลับ'} ${x.route} ${fmt(x.price_thb)} บาทต่อตั๋ว (แคช เที่ยวเดียว ใช้เทียบกับไป-กลับไม่ได้)`)));
   renderTrend(d); renderPromo(d);
   const L = clear($('runList'));
-  const SRC = { google_flights: 'Google Flights' };
   d.latest.forEach(r => L.appendChild(el('li', null, `${SRC[r.source] || r.source} ${r.route} ${r.status}${r.per_person_thb ? ' ' + fmt(r.per_person_thb) + ' บาทต่อคน' : ''}`)));
   L.appendChild(el('li', null, 'อัปเดต ' + when(d.updated)));
   $('otherWrap').hidden = false;
