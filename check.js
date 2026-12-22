@@ -191,24 +191,22 @@ async function travelpayouts() {
 
 // ---------- Flexible-date search across Japan (cached fares) ----------
 const JP = { TYO: 'โตเกียว' };
-const FLEX = { minDays: 3, maxDays: 14, monthsAhead: 11, keep: 12 };
+const FLEX = { minDays: 3, maxDays: 22, earliest: '2027-04-17', latest: '2027-05-09', keep: 12 };
 let flex = [];
 async function flexSearch() {
   if (TP_TOKEN_BAD) return;
-  const months = []; const d0 = new Date();
-  for (let i = 1; i <= FLEX.monthsAhead; i++) { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + i, 1)); months.push(d.toISOString().slice(0, 7)); }
-  const jobs = []; for (const o of CFG.origins) for (const d of Object.keys(JP)) for (const m of months) jobs.push({ o, d, m });
+  const jobs = []; for (const o of CFG.origins) for (const d of Object.keys(JP)) for (const [m, rm] of [['2027-04', '2027-04'], ['2027-04', '2027-05'], ['2027-05', '2027-05']]) jobs.push({ o, d, m, rm });
   const found = []; let fails = 0, lastErr = '';
   const headers = tpHeaders();
   async function one(j) {
-    const q = new URLSearchParams({ origin: j.o, destination: j.d, departure_at: j.m, return_at: j.m, currency: 'thb', sorting: 'price', limit: '20', one_way: 'false', unique: 'false' });
+    const q = new URLSearchParams({ origin: j.o, destination: j.d, departure_at: j.m, return_at: j.rm, currency: 'thb', sorting: 'price', limit: '20', one_way: 'false', unique: 'false' });
     try {
       const r = await fetch(`${TP_BASE}?${q}`, { headers, signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const x = await r.json(); if (!x.success) throw new Error('API ไม่สำเร็จ');
       for (const t of x.data || []) {
         const days = Math.round((new Date(t.return_at) - new Date(t.departure_at)) / 864e5);
-        if (days >= FLEX.minDays && days <= FLEX.maxDays) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '', google_url: gfLink(t.origin_airport || j.o, t.destination_airport || j.d, t.departure_at.slice(0, 10), t.return_at.slice(0, 10)), book_url: aviaLink(t.link) });
+        if (days >= FLEX.minDays && days <= FLEX.maxDays && t.departure_at.slice(0, 10) >= FLEX.earliest && t.return_at.slice(0, 10) <= FLEX.latest) found.push({ checked_at: now, price_thb: t.price, origin: j.o, dest_city: j.d, city: JP[j.d], route: `${t.origin_airport || j.o}-${t.destination_airport || j.d}`, depart: t.departure_at.slice(0, 10), return: t.return_at.slice(0, 10), days, airline: t.airline, transfers: t.transfers, gate: t.gate || '', google_url: gfLink(t.origin_airport || j.o, t.destination_airport || j.d, t.departure_at.slice(0, 10), t.return_at.slice(0, 10)), book_url: aviaLink(t.link) });
       }
     } catch (e) { fails++; lastErr = e.message; }
   }
@@ -216,7 +214,7 @@ async function flexSearch() {
   const seen = new Set();
   flex = found.sort((a, b) => a.price_thb - b.price_thb).filter(x => { const k = [x.route, x.depart, x.return].join(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, FLEX.keep);
   if (fails === jobs.length) add('travelpayouts_flex', 'JP', '', '', 'ERROR', `ค้นทุกเดือนไม่สำเร็จ: ${lastErr}`);
-  else if (!flex.length) add('travelpayouts_flex', 'JP', '', '', 'NO_DATA', 'ไม่มีราคาแคชไป-กลับ 3 ถึง 14 วัน');
+  else if (!flex.length) add('travelpayouts_flex', 'JP', '', '', 'NO_DATA', 'ไม่มีราคาแคชไป-กลับช่วง 17 เม.ย. ถึง 9 พ.ค. 2027');
   else { const b = flex[0]; add('travelpayouts_flex', b.route, '', '', 'CACHED', `ถูกสุดทุกเดือน ${b.price_thb} THB ต่อตั๋ว ${b.city} ${b.depart} ถึง ${b.return} สาย ${b.airline} (แคช ไม่ใช่ราคาสด; ค้นพลาด ${fails}/${jobs.length})`); }
 }
 
@@ -244,10 +242,11 @@ async function flexSearch() {
   // prices.json for the dashboard (tokyo/index.html): latest run + capped history of verified prices
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(CFG.json, 'utf8')); } catch (e) {}
   const history = (prev.history || []).concat(ok.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson, total_thb: r.total }))).slice(-1000);
+  const prevFlexKeep = rows.some(r => r.source === 'travelpayouts_flex' && r.status === 'ERROR');
   fs.writeFileSync(CFG.json, JSON.stringify({
     updated: now, threshold_per_person_thb: CFG.threshold, adults: CFG.adults, depart: CFG.depart, return: CFG.ret,
     cached: cached.length ? cached : (prev.cached || []),
-    flex: flex.length ? flex : (prev.flex || []),
+    flex: (flex.length || !prevFlexKeep) ? flex : (prev.flex || []),
     promo: { ...promo, last_readable: promo.status === 'READABLE' ? promo : (prev.promo && prev.promo.last_readable) || null },
     latest: rows.map(r => ({ checked_at: r.now, source: r.source, route: r.route, per_person_thb: r.perPerson === '' ? null : r.perPerson, total_thb: r.total === '' ? null : r.total, status: r.status, note: r.note })),
     history,
