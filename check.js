@@ -190,7 +190,7 @@ async function travelpayouts() {
 }
 
 // ---------- Flexible-date search across Japan (cached fares) ----------
-const JP = { TYO: 'โตเกียว', OSA: 'โอซาก้า', FUK: 'ฟุกุโอกะ', CTS: 'ซัปโปโร', NGO: 'นาโกย่า', OKA: 'โอกินาว่า' };
+const JP = { TYO: 'โตเกียว' };
 const FLEX = { minDays: 3, maxDays: 14, monthsAhead: 11, keep: 12 };
 let flex = [];
 async function flexSearch() {
